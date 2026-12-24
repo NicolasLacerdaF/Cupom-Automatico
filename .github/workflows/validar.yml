@@ -1,0 +1,36 @@
+name: Validação no Windows
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validar:
+    runs-on: windows-latest
+    timeout-minutes: 12
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Conferir arquivos versionados e documentação
+        run: node scripts/verificar-repo.js
+      - name: Instalar dependências do lockfile
+        run: npm.cmd ci --ignore-scripts --no-fund --no-audit
+      - name: Executar testes
+        run: npm.cmd test
+      - name: Gerar ZIP e testar instalação sem contas
+        run: |
+          ./scripts/empacotar.ps1
+          ./scripts/testar-instalacao.ps1

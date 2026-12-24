@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Cupom Automático · Links de afiliado</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+  <script defer src="navegador.js"></script>
+</head>
+<body>
+  <header>
+    <div class="frame bar">
+      <a class="brand" href="#gerador"><img src="mark.svg" width="38" height="38" alt="">Cupom Automático</a>
+      <nav aria-label="Principal">
+        <a href="#gerador"><i data-icon="link"></i>Gerador</a>
+        <a href="#contas"><i data-icon="store"></i>Contas</a>
+        <a href="#whatsapp"><i data-icon="chat"></i>WhatsApp</a>
+        <a href="#historico"><i data-icon="history"></i>Histórico</a>
+      </nav>
+      <div class="actions">
+        <button id="help" class="ghost" title="Como usar" aria-label="Como usar"><i data-icon="help"></i></button>
+        <button id="bot-power" type="button" disabled><i data-icon="chat"></i><span>Ligar bot</span></button>
+        <button id="app-power" type="button" disabled><i data-icon="power"></i><span>Desligar app</span></button>
+      </div>
+    </div>
+  </header>
+  <main class="frame">
+    <div id="offline" role="alert" class="note warning" hidden>Sem conexão com o servidor local. Abra Iniciar.bat na pasta Cupom-Automatico.</div>
+    <div id="warning" role="alert" class="note warning" hidden></div>
+    <article id="standby" class="panel" hidden>
+      <i data-icon="power"></i>
+      <h1>Aplicativo desligado</h1>
+      <p>O gerador e o WhatsApp estão desligados. O painel local continua disponível para você religar o aplicativo.</p>
+      <button id="resume" class="primary">Ligar aplicativo</button>
+      <small>O bot só volta a responder quando você o ligar.</small>
+    </article>
+    <section id="gerador">
+      <div class="heading">
+        <div><h1>Gerador de links</h1><p>Cole o endereço de um produto para criar seu link de afiliado.</p></div>
+        <a href="#whatsapp" class="status"><span class="dot"></span><span id="wa-badge">WhatsApp opcional</span><i data-icon="chevron"></i></a>
+      </div>
+      <div class="columns">
+        <div class="stack">
+          <article class="panel generator">
+            <div class="modes" role="group" aria-label="Modo de geração">
+              <button id="individual" type="button" aria-pressed="true">Um link</button>
+              <button id="with-browser" type="button" aria-pressed="false">Shopee e Mercado Livre · sem API</button>
+            </div>
+            <form id="generate">
+              <div class="row field-title">
+                <label for="url">Link do produto</label>
+                <select id="mode" aria-label="Identificar loja ou usar código">
+                  <option value="auto">Detectar loja</option>
+                  <option value="amazon">Amazon · link ou ASIN</option>
+                  <option value="magalu">Magalu · link ou SKU</option>
+                </select>
+              </div>
+              <div class="entry">
+                <i data-icon="link"></i>
+                <input type="text" inputmode="url" id="url" spellcheck="false" placeholder="https://www.loja.com.br/produto" required maxlength="12000" autocomplete="off">
+                <button type="button" class="sub" id="paste"><i data-icon="paste"></i>Colar</button>
+                <button type="button" class="ghost" id="clear" hidden aria-label="Limpar"><i data-icon="x"></i></button>
+              </div>
+              <div class="examples"><span>Testar com um exemplo</span><button id="amazon-example" class="plain" type="button">Amazon</button><button id="magalu-example" class="plain" type="button">Magalu</button></div>
+              <button id="submit" class="primary wide" disabled>Gerar link de afiliado<i data-icon="arrow"></i></button>
+            </form>
+            <div id="result" aria-live="polite"></div>
+            <div id="assisted" hidden>
+              <form id="prepare">
+                <div class="row"><h2>Gerar pelo navegador</h2><button type="button" class="plain" id="erase-batch">Limpar</button></div>
+                <p>Use o perfil onde você já entrou na Shopee ou no Mercado Livre. Cole até 5 produtos da mesma loja, um por linha.</p>
+                <label for="batch-input">Links dos produtos</label>
+                <textarea id="batch-input" rows="4" required maxlength="16000" placeholder="Cole os endereços completos aqui" spellcheck="false"></textarea>
+                <div id="queue" class="inline" hidden></div>
+                <button id="prepare-button" class="primary wide">Preparar links <i data-icon="arrow"></i></button>
+              </form>
+              <div id="batch-result" aria-live="polite"></div>
+              <p id="batch-error" role="alert" class="note warning" hidden></p>
+            </div>
+          </article>
+          <article class="panel">
+            <div class="row"><h2>Atividade recente</h2><a class="plain" href="#historico">Ver tudo <i data-icon="arrow"></i></a></div>
+            <div id="recent"></div>
+          </article>
+        </div>
+        <div class="stack">
+          <article class="panel">
+            <div class="row"><h2>Minhas contas</h2><a class="plain" href="#contas">Configurar</a></div>
+            <div id="summary"></div>
+          </article>
+          <aside class="tip"><i data-icon="info"></i><div><strong>Quando recebo comissão?</strong>
+            <p>O comprador precisa usar sua indicação e concluir uma compra elegível. A loja confirma a comissão no painel de afiliados.</p></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+    <section id="contas" hidden>
+      <div class="heading"><div><h1>Contas de afiliado</h1><p>Configure a identificação de cada loja e acesse os geradores oficiais.</p></div></div>
+      <div class="columns">
+        <div class="stack">
+          <article class="panel">
+            <form id="accounts" class="stack">
+              <div><div class="row"><h2>Amazon Brasil</h2><a class="plain" href="https://associados.amazon.com.br/home/account/tag/manage" target="_blank" rel="noreferrer">Meus IDs ↗</a></div>
+                <label for="amazonTag">ID de rastreamento</label>
+                <input id="amazonTag" placeholder="sualoja-20" maxlength="64" autocomplete="off">
+                <small>O link mantém o ASIN do produto. A Amazon verifica a elegibilidade da compra.</small>
+              </div>
+              <div><div class="row"><h2>Magalu</h2><a class="plain" href="https://www.magazinevoce.com.br/admin" target="_blank" rel="noreferrer">Minha loja ↗</a></div>
+                <label for="magaluStore">Nome da vitrine</label>
+                <div class="inline"><input id="magaluStore" placeholder="Nome exibido no painel" maxlength="100" autocomplete="off"><button type="button" id="verify">Verificar</button></div>
+                <small id="verification" role="status">A API precisa localizar sua loja e confirmar o promotor do produto.</small>
+              </div>
+              <button class="primary">Salvar identificadores</button>
+            </form>
+          </article>
+          <article class="panel">
+            <h2>Acesso às APIs</h2>
+            <p>Informe os dados somente se você já recebeu autorização. O Windows protege as chaves neste usuário.</p>
+            <details id="shopee-fields">
+              <summary>Shopee</summary>
+              <form data-store="shopee" autocomplete="off">
+                <p>Verifique a liberação na <a href="https://affiliate.shopee.com.br/open_api" rel="noreferrer" target="_blank">Open API de afiliados ↗</a>. O login no painel sozinho não ativa essa integração.</p>
+                <label>App ID<input name="SHOPEE_APP_ID" inputmode="numeric" required pattern="[0-9]+" maxlength="32"></label>
+                <label>Secret<input name="SHOPEE_SECRET" type="password" required autocomplete="new-password"></label>
+                <div class="inline"><button class="primary">Salvar acesso</button><button type="button" class="remove" hidden>Remover</button></div>
+              </form>
+            </details>
+            <details id="tiktok-fields">
+              <summary>TikTok Shop</summary>
+              <form data-store="tiktok" autocomplete="off">
+                <p>Exige app autorizado e token de criador com permissão para <a href="https://partner.tiktokshop.com/docv2/page/generate-general-sharing-links-202505" target="_blank" rel="noreferrer">gerar links de divulgação ↗</a>. Renove o token aqui quando expirar.</p>
+                <label>App Key<input name="TIKTOK_APP_KEY" required></label>
+                <label>App Secret<input name="TIKTOK_APP_SECRET" type="password" required autocomplete="new-password"></label>
+                <label>Token de criador<input name="TIKTOK_ACCESS_TOKEN" type="password" required autocomplete="new-password"></label>
+                <label>ID de campanha (opcional)<input name="TIKTOK_CAMPAIGN_ID" pattern="[0-9]*"></label>
+                <div class="inline"><button class="primary">Salvar acesso</button><button type="button" class="remove" hidden>Remover</button></div>
+              </form>
+            </details>
+          </article>
+        </div>
+        <div class="stack">
+          <article class="panel"><h2>Geradores oficiais</h2><div id="portals"></div></article>
+          <aside class="tip"><i data-icon="info"></i><div><strong>Sem acesso à API?</strong><p>Use sua conta no navegador para emitir os links. Salve uma vez e o gerador reconhecerá os produtos nas próximas consultas. O envio do Mercado Livre é manual.</p><button id="browser-shortcut" class="plain">Preparar links sem API →</button></div></aside>
+        </div>
+      </div>
+    </section>
+    <section id="whatsapp" hidden>
+      <div class="heading"><div><h1>WhatsApp</h1><p>O gerador no PC funciona mesmo com o celular desvinculado.</p></div></div>
+      <div class="columns">
+        <div class="stack">
+          <article class="panel">
+            <div class="row"><h2 id="wa-title">Conexão</h2><button id="connect">Vincular aparelho</button></div>
+            <p id="wa-description"></p>
+            <img id="qr" alt="QR para vincular o WhatsApp" hidden width="280" height="280">
+            <div class="row toggle-area">
+              <div><strong>Respostas automáticas</strong><small id="auto-state">Pausadas</small></div>
+              <input id="enabled" type="checkbox" role="switch" aria-label="Respostas automáticas" disabled>
+            </div>
+          </article>
+          <article class="panel">
+            <form id="bot">
+              <h2>Preferências de resposta</h2>
+              <label for="requireCommand">Quando responder em conversas individuais</label>
+              <select id="requireCommand"><option value="no">Ao receber o link de um produto</option><option value="yes">Somente com /link antes do endereço</option></select>
+              <label class="check"><input type="checkbox" id="groupsEnabled"> Permitir pedidos em grupos somente com /link</label>
+              <label for="messageTemplate">Mensagem</label>
+              <textarea id="messageTemplate" maxlength="500" rows="3" required></textarea>
+              <small>Use {loja} e {link}. O aviso de comissão é incluído automaticamente.</small>
+              <div class="trio">
+                <label>Espera (s)<input id="delaySeconds" min="0" max="15" type="number" required></label>
+                <label>Intervalo por chat (s)<input id="cooldownSeconds" min="0" max="600" type="number" required></label>
+                <label>Respostas por hora<input id="maxPerHour" min="1" max="200" type="number" required></label>
+              </div>
+              <button class="primary wide">Salvar preferências</button>
+            </form>
+          </article>
+        </div>
+        <div class="stack">
+          <article class="panel"><h2>Antes de ativar</h2>
+            <ol>
+              <li>Teste o produto no <a href="#gerador">gerador do PC</a>.</li>
+              <li>Clique em <b>Vincular aparelho</b>. No celular, abra WhatsApp → Aparelhos conectados → Conectar aparelho e leia o QR.</li>
+              <li>Ative as respostas em um canal onde as pessoas pediram suas indicações. Para exigir um pedido explícito, use <b>/link</b>.</li>
+            </ol>
+          </article>
+          <aside class="tip"><i data-icon="info"></i><div><strong>Conexão não oficial</strong><p>O Baileys usa o WhatsApp Web. A conta pode sofrer restrições ou bloqueio. Evite mensagens sem autorização. Não compartilhe o QR nem a pasta de dados.</p></div></aside>
+        </div>
+      </div>
+    </section>
+    <section id="historico" hidden>
+      <div class="heading"><div><h1>Histórico</h1><p>Até 40 registros desta sessão, sem nomes ou números de contatos.</p></div><button id="clear-history">Limpar atividade</button></div>
+      <div class="stack">
+        <article class="panel"><h2>Atividade da sessão</h2><div id="events"></div></article>
+        <article class="panel"><h2>Indicações salvas</h2><p>Links oficiais que você associou a produtos neste computador. Confira periodicamente se continuam válidos.</p><div id="saved"></div></article>
+      </div>
+    </section>
+    <footer><span><i data-icon="pc"></i>Aplicativo local · v2.1</span><button id="help-footer" class="plain">Como usar</button><button id="exit" class="plain">Encerrar servidor</button></footer>
+  </main>
+  <dialog id="guide">
+    <div class="row"><h2>Como usar</h2><button class="ghost" aria-label="Fechar" id="close-help"><i data-icon="x"></i></button></div>
+    <h3>Gerar pelo computador</h3>
+    <p>Cole a página do produto e clique em <b>Gerar link de afiliado</b>. Também é possível selecionar Amazon para digitar um ASIN ou Magalu para informar um SKU. A prévia não envia mensagens.</p>
+    <h3>Link já com indicação ou encurtado</h3>
+    <p>Se o destino não puder ser confirmado, use a URL completa da página do produto. Links com identificação prévia são ignorados.</p>
+    <h3>Shopee e Mercado Livre sem API</h3>
+    <p>Escolha o modo sem API para preparar até cinco produtos da mesma loja. Copie e abra o gerador, cole com Ctrl+V, gere os links e copie os resultados. Ao voltar, importe as indicações na mesma ordem e confirme cada correspondência. O aplicativo não lê a sessão do navegador.</p>
+    <h3>Receber pelo WhatsApp</h3>
+    <p>O botão Ligar bot abre o vínculo se necessário. Depois de ler o QR, ligue as respostas. Desligar bot mantém o gerador no PC e a conexão disponíveis. Desligar app também desconecta o WhatsApp e mantém a tela para religar. Encerrar servidor fecha o processo. Abra Iniciar.bat para começar de novo.</p>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>

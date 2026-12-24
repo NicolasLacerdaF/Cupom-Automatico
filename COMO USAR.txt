@@ -1,0 +1,161 @@
+CUPOM AUTOMÁTICO 2.1  |  Links de afiliado
+============================================
+
+Gerar links no computador
+-------------------------
+1. Abra Iniciar.bat e deixe a janela aberta. Se o servidor já estiver ativo,
+   entre em http://127.0.0.1:3333/ ou abra o iniciador novamente.
+2. Em Contas, confira o ID da Amazon e o nome da vitrine Magalu.
+3. Em Gerador, cole a URL completa do produto. O aplicativo identifica a
+   loja. Para digitar somente o ASIN ou SKU, escolha Amazon ou Magalu.
+4. Clique em Gerar link de afiliado. Copie o link ou a mensagem com aviso de
+   comissão. Esse botão não envia mensagens. O WhatsApp é opcional.
+
+Um link é uma indicação do mesmo produto. Nenhuma venda ou entrega é feita
+pelo programa. O pagamento depende da elegibilidade da compra e das regras
+do programa de afiliados. Consulte a comissão no painel da respectiva loja.
+
+Shopee e Mercado Livre sem API
+------------------------------
+Abra http://127.0.0.1:3333/#sem-api no mesmo navegador e perfil onde fez login.
+1. Cole até cinco URLs completas da mesma loja, uma por linha, ou use uma
+   lista de pendências da sessão. Clique em Preparar links.
+2. O app separa as indicações salvas. Clique em Copiar e abrir para levar
+   só os produtos que ainda não têm link. A loja abre em outra aba.
+3. Cole com Ctrl+V no gerador oficial. Confira a conta e, quando houver,
+   a etiqueta da campanha. Gere os links curtos e copie-os na mesma ordem.
+4. Volte ao painel e clique em Importar ou cole os resultados com Ctrl+V.
+   Se quiser, antes de abrir a loja, marque a leitura única ao voltar.
+   Ela vale por três minutos e não monitora continuamente a área de
+   transferência. Caso o navegador bloqueie a leitura, use Ctrl+V.
+5. Confira cada correspondência. Um link curto da loja não revela o produto
+   nem a conta. Se um item não for elegível, retire-o e prepare outro lote.
+   Clique em Salvar. Nas próximas consultas o gerador local reconhece o item.
+
+Esse modo não opera sua conta por robô nem lê cookies e senhas. A primeira
+emissão é feita por você no portal. Indicações confirmadas da Shopee podem
+ser reutilizadas pelo bot em pedidos novos. O Mercado Livre fica restrito
+à cópia manual pelo PC. Não há reenvio retroativo de solicitações pendentes.
+
+Ligar e desligar
+----------------
+Ligar bot abre a conexão se necessário. Após ler o QR, clique em Ligar bot
+e confirme para começar a responder. Desligar bot pausa apenas as respostas.
+Desligar app interrompe o gerador, cancela as consultas e desconecta o
+WhatsApp. O painel local continua disponível. Ligar aplicativo restaura o
+gerador com o bot desligado. Para parar inclusive o serviço local, use
+Encerrar servidor no rodapé. Reabra com Iniciar.bat.
+
+Como cada plataforma funciona
+------------------------------
+Amazon Brasil
+  Usa o ID de rastreamento terminado em -20 e o código de produto (ASIN)
+  de 10 caracteres. O formato é conferido localmente. Isso não verifica
+  estoque, aprovação da conta, existência do item nem uma comissão.
+  https://associados.amazon.com.br/home/account/tag/manage
+
+Magalu
+  A API confere o nome da loja, o código do produto e o identificador do
+  promotor antes de liberar o link. Os nomes das lojas podem demorar para
+  entrar na API. Use Verificar em Contas. A atividade iniciada no PC recebe
+  rastreamento de PC, e a iniciada no WhatsApp recebe rastreamento de WhatsApp.
+  https://www.magazinevoce.com.br/admin
+  https://ia.magalu.com.br/static/link.html
+
+Shopee
+  A conversão automática exige aprovação da Open API de afiliados. Em Contas,
+  informe App ID e Secret. O login no navegador e o ID de afiliado não bastam.
+  https://affiliate.shopee.com.br/open_api
+  Para gerar manualmente, use https://affiliate.shopee.com.br/offer/custom_link
+
+TikTok Shop
+  Use o programa de criadores. A central de vendedores não libera a função
+  de indicação automaticamente. Para a API, são necessários app autorizado,
+  chave, segredo, token de criador e escopo creator.affiliate.share_link.read.
+  O acesso depende do programa e da região. Renove o token no painel ao expirar.
+  https://partner.tiktokshop.com/docv2/page/generate-general-sharing-links-202505
+  Para gerar manualmente, use a função de compartilhar do TikTok Shop para
+  criadores. Use um produto, não o endereço de um vídeo.
+
+Mercado Livre
+  O programa abre o gerador oficial para uso manual. As indicações salvas
+  podem ser copiadas pelo PC. Não são enviadas automaticamente no WhatsApp.
+  https://www.mercadolivre.com.br/afiliados/linkbuilder
+
+Indicações manuais
+------------------
+Ao pedir um link sem acesso à API, copie o endereço de produto, gere a
+indicação no painel oficial e cole o resultado no formulário local. O app
+valida o domínio. Você precisa conferir o destino e a conta antes de salvar,
+pois endereços curtos não mostram esses dados. Cada indicação fica vinculada
+a um produto e tem prioridade sobre a API. Revise e remova links vencidos ou
+de uma conta anterior em Histórico. Não cadastre o mesmo link para dois itens.
+O gerador não substitui indicações prévias. Alguns encurtadores bloqueiam
+a consulta de destino. Nesse caso, copie a URL completa do produto original.
+
+WhatsApp opcional
+-----------------
+1. Clique em WhatsApp e em Vincular aparelho. Leia o QR pelo celular em
+   WhatsApp > Aparelhos conectados > Conectar aparelho.
+2. Salve as preferências e ative as respostas automáticas quando desejar.
+   Use somente em conversas em que as pessoas solicitaram indicações.
+   Para receber pedidos explícitos, selecione a opção que exige /link.
+   Exemplo de pedido desse tipo
+   /link https://www.amazon.com.br/dp/0747591059
+3. Por padrão, grupos estão desativados. Se habilitados, exigem /link.
+   É processado um produto por mensagem. Mensagens próprias, histórico de
+   conexão, links alheios às lojas e indicações já identificadas são ignorados.
+   Confira pedidos não atendidos em Histórico.
+4. Desligue a chave para pausar. Desconectar preserva a sessão local e impede
+   a conexão automática ao abrir. Para revogar o acesso, use o celular.
+   Para encerrar o servidor, use Encerrar servidor no rodapé.
+
+O Baileys é uma integração não oficial com WhatsApp Web. Existe risco de
+restrição ou bloqueio. Não faça disparos. O QR e a sessão dão acesso à conta.
+A sessão só se restabelece automaticamente após um vínculo válido quando a
+opção de conexão continua ativa. Os limites de envio valem por execução.
+
+Dados e privacidade
+-------------------
+O servidor atende apenas neste computador. Não exponha sua porta na rede.
+Não compartilhe data, logs ou o QR. Links salvos são locais e persistentes.
+O histórico atual fica na memória até 40 entradas e some ao encerrar.
+Logs da versão antiga, se existirem, permanecem intocados.
+data\config.json guarda preferências e identificadores públicos.
+data\config-v1.json preserva a configuração anterior após migração.
+data\links.json contém as indicações cadastradas manualmente.
+data\credentials.dpapi protege credenciais das APIs com o usuário do Windows.
+data\auth-sqlite guarda uma sessão nova e data\auth mantém sessões antigas.
+Instalação ou reparo exige Node.js 24 ou superior e as versões do package-lock.
+O repositório de desenvolvimento inclui os testes executados com npm test.
+O ZIP de uso contém somente o aplicativo e os guias.
+
+API local
+---------
+POST http://127.0.0.1:3333/api/convert
+Content-Type: application/json
+
+{"url":"https://www.amazon.com.br/dp/0747591059"}
+{"mode":"magalu","url":"242092800"}
+
+Use um único objeto por chamada. HTTP 200 devolve ok, store, product, url,
+source e message. Em HTTP 422, confira code e detail. Não há envio por essa
+rota. Se code for manual, conclua pelo gerador oficial. As origens externas
+de navegador são recusadas. Mantenha este serviço no computador local.
+
+POST /api/batch/prepare recebe {"text":"URL1\nURL2"} e prepara os itens.
+POST /api/batch/save recebe {"confirmed":true,"rows":[{"product":"URL1","url":"INDICAÇÃO1"}]}.
+POST /api/power recebe {"enabled":false} ou {"enabled":true}. Com o app
+desligado, as rotas de conversão e de configuração retornam HTTP 503.
+
+Referências
+-----------
+https://associados.amazon.com.br/help/node/topic/GP38PJ6EUR6PFBEC
+https://associados.amazon.com.br/help/operating/policies
+https://www.magazinevoce.com.br/blog/artigo/regras-de-divulgacao
+https://open-api.affiliate.shopee.com.br/explorer/v2
+https://help.shopee.com.br/portal/10/article/127556
+https://help.shopee.com.br/portal/4/article/77113
+https://www.mercadolivre.com.br/ajuda/Termos-e-condicoes-gerais-de-uso_1409
+https://www.mercadolivre.com.br/ajuda/30228
+https://baileys.wiki/authentication/qr-code
