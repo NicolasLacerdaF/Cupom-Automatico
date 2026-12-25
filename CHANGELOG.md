@@ -1,6 +1,14 @@
 # Histórico de versões
 
-## 2.1.0 · Primeira avaliação privada no GitHub
+## 3.0.0 · Instalador para Windows x64
+
+- Instalação por usuário com Node.js 24.24.0 e dependências incluídas para Windows 10 ou 11 com .NET Framework 4.8 ou superior.
+- Atalhos no menu Iniciar e na Área de Trabalho. Ícone na bandeja para reabrir o painel e encerrar o processo.
+- Painel instalado na porta 3334. A execução pelo código-fonte continua na porta 3333 por padrão.
+- Contas e sessões em `%LOCALAPPDATA%\CupomAutomatico\data`, preservadas na desinstalação. A versão 2.x permanece separada e exige recadastro das contas na versão 3.
+- Prévia sem assinatura digital. Consulte o [guia de uso](docs/GUIA.md) antes de instalar.
+
+## 2.1.0 · Primeira versão de avaliação no GitHub
 
 - Geração pelo PC com indicação para o produto selecionado e mensagem com aviso de comissão.
 - Integrações para Amazon Brasil, Magalu, Shopee e TikTok Shop conforme o acesso do afiliado.

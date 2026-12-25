@@ -1,19 +1,24 @@
-# Guia de uso do Cupom Automático
+# Guia de uso do Cupom Automático 3.0.0
 
 Use o PC para transformar o endereço de um produto em uma indicação de afiliado. O WhatsApp é opcional. A loja confirma as comissões de compras elegíveis no painel de afiliados. Gerar um link não garante comissão nem desconto.
 
 ## Primeira instalação no Windows
 
-1. Instale o [Node.js](https://nodejs.org/) 24 ou mais recente, incluindo o npm.
-2. Se recebeu um ZIP, extraia a pasta inteira para um local privado onde seu usuário possa gravar arquivos.
-3. Abra **Iniciar.bat**. Na primeira execução, mantenha a internet conectada enquanto o programa instala as dependências. Deixe a janela do terminal aberta.
-4. Se o navegador não abrir, acesse o [painel local](http://127.0.0.1:3333/). Os atalhos deste guia usam a porta padrão.
+O instalador para **Windows 10 ou 11 de 64 bits (x64)** inclui o Node.js e as dependências do aplicativo. O Windows precisa ter o .NET Framework 4.8 ou superior. A instalação vale para o usuário atual e dispensa permissões de administrador.
 
-**Teste sem conta.** No [modo sem API](http://127.0.0.1:3333/#sem-api), cole `https://shopee.com.br/product/123/456` e clique em **Preparar links**. Confira se o painel identifica a Shopee e oferece **Copiar e abrir Shopee**. Pare nessa etapa. O endereço é fictício e serve apenas para testar a identificação.
+1. Execute **Cupom-Automatico-3.0.0-win-x64.exe** e conclua a instalação.
+2. Abra **Cupom Automático** pelo menu Iniciar ou pelo atalho da Área de Trabalho.
+3. O painel abre no navegador em [http://127.0.0.1:3334/](http://127.0.0.1:3334/). Para reabri-lo, use o ícone do aplicativo na bandeja do Windows, perto do relógio. Se ele estiver oculto, clique na seta para ver os outros ícones.
+
+**Se você usava a versão 2.x**, desligue o bot, desconecte o WhatsApp e encerre o servidor antigo antes de abrir a nova versão. O instalador não importa os dados anteriores. Cadastre as contas novamente, confira os links no PC e vincule o WhatsApp apenas se desejar. Mantenha somente um bot ativo por conta.
+
+**Teste sem conta.** No [modo sem API](http://127.0.0.1:3334/#sem-api), cole `https://shopee.com.br/product/123/456` e clique em **Preparar links**. Confira se o painel identifica a Shopee e oferece **Copiar e abrir Shopee**. Pare nessa etapa. O endereço é fictício e serve apenas para testar a identificação.
+
+Se você recebeu o código em um ZIP, siga as [instruções para o ZIP](#uso-opcional-pelo-zip). Os atalhos deste guia abrem o aplicativo instalado na porta 3334.
 
 ## Configure as lojas que você usa
 
-Em [Contas](http://127.0.0.1:3333/#contas), preencha os identificadores da Amazon ou do Magalu e clique em **Salvar identificadores**. Para as APIs, use **Acesso às APIs → Salvar acesso** na seção da loja correspondente.
+Em [Contas](http://127.0.0.1:3334/#contas), preencha os identificadores da Amazon ou do Magalu e clique em **Salvar identificadores**. Para as APIs, use **Acesso às APIs → Salvar acesso** na seção da loja correspondente.
 
 | Loja | O que informar |
 | --- | --- |
@@ -25,7 +30,7 @@ Em [Contas](http://127.0.0.1:3333/#contas), preencha os identificadores da Amazo
 
 ## Gere um link no PC
 
-1. Em [Gerador → Um link](http://127.0.0.1:3333/#gerador), cole a URL completa do produto. Para informar apenas o ASIN de dez caracteres ou o SKU, selecione Amazon ou Magalu, respectivamente.
+1. Em [Gerador → Um link](http://127.0.0.1:3334/#gerador), cole a URL completa do produto. Para informar apenas o ASIN de dez caracteres ou o SKU, selecione Amazon ou Magalu, respectivamente.
 2. Clique em **Gerar link de afiliado**. Confira o produto e a conta antes de divulgar.
 3. Use **Copiar link** ou **Copiar mensagem**. A mensagem inclui o aviso de comissão. Nenhuma das opções envia a indicação.
 
@@ -33,7 +38,7 @@ Com o ID fictício `exemplo-20`, a entrada `https://www.amazon.com.br/dp/B012345
 
 ## Shopee e Mercado Livre sem API
 
-Abra o [modo sem API](http://127.0.0.1:3333/#sem-api) no perfil do navegador em que você entrou na conta de afiliado. A primeira emissão acontece no portal oficial, sob seu controle.
+Abra o [modo sem API](http://127.0.0.1:3334/#sem-api) no perfil do navegador em que você entrou na conta de afiliado. A primeira emissão acontece no portal oficial, sob seu controle.
 
 1. Cole até cinco endereços de produtos diferentes da mesma loja, um por linha. Clique em **Preparar links**.
 2. O app separa os produtos já salvos. Clique em **Copiar e abrir** para levar apenas os que faltam ao portal.
@@ -49,7 +54,7 @@ O bot pode reutilizar indicações salvas da Shopee em novos pedidos. Pedidos an
 
 O Baileys usa uma conexão não oficial com o WhatsApp Web. Há risco de restrição ou bloqueio da conta. Ative as respostas somente onde as pessoas solicitaram indicações.
 
-1. Teste a indicação no PC. Em [WhatsApp](http://127.0.0.1:3333/#whatsapp), clique em **Vincular aparelho**.
+1. Teste a indicação no PC. Em [WhatsApp](http://127.0.0.1:3334/#whatsapp), clique em **Vincular aparelho**.
 2. No celular, entre em **WhatsApp → Aparelhos conectados → Conectar aparelho** e leia o QR.
 3. Para começar, escolha **Somente com /link antes do endereço**. A outra opção permite responder a links recebidos em conversas privadas sem comando. Os grupos começam desativados e sempre exigem `/link` quando habilitados.
 4. Mantenha `{link}` na mensagem. Use `{loja}` para incluir o nome da loja. Clique em **Salvar preferências**, depois em **Ligar bot** e confirme.
@@ -60,7 +65,7 @@ Peça a outra pessoa que envie um produto por mensagem, seguindo este modelo fic
 /link https://www.amazon.com.br/dp/B012345678
 ```
 
-O bot ignora mensagens próprias e antigas. Por padrão, espera dois segundos, respeita um intervalo de 30 segundos por conversa e limita as respostas a 40 por hora. Consulte o [Histórico](http://127.0.0.1:3333/#historico) se um pedido ficar sem resposta.
+O bot ignora mensagens próprias e antigas. Por padrão, espera dois segundos, respeita um intervalo de 30 segundos por conversa e limita as respostas a 40 por hora. Consulte o [Histórico](http://127.0.0.1:3334/#historico) se um pedido ficar sem resposta.
 
 ## Como pausar e encerrar
 
@@ -69,19 +74,33 @@ O bot ignora mensagens próprias e antigas. Por padrão, espera dois segundos, r
 | **Desligar bot** | Pausa as respostas. A conexão e o gerador do PC continuam disponíveis. |
 | **Desconectar** | Interrompe a conexão automática e preserva a sessão. Para revogar o acesso, desconecte o aparelho pelo celular. |
 | **Desligar app** | Interrompe as conversões e desconecta o WhatsApp. O painel permanece aberto. **Ligar aplicativo** restaura o gerador com o bot desligado. |
-| **Encerrar servidor** | Encerra o processo pelo rodapé. Para voltar, abra **Iniciar.bat**. Fechar só a aba mantém o serviço ativo. |
+| **Encerrar servidor** | Encerra o processo pelo rodapé. Você também pode sair pelo menu do ícone na bandeja. Para voltar, abra **Cupom Automático** pelo menu Iniciar. |
+
+**Fechar a aba do navegador mantém o aplicativo em execução.** Se o bot estiver ligado, ele poderá continuar respondendo. Para evitar reconexão na próxima abertura, use **Desconectar** antes de sair.
 
 ## Privacidade e manutenção
 
 Mantenha a porta do painel restrita ao computador. Nunca compartilhe o QR, a pasta `data` ou os logs. Para entregar uma cópia a outra pessoa, use uma instalação limpa.
 
 - **Histórico** mantém até 40 registros na memória, sem nomes ou números de contatos. **Limpar atividade** ou encerrar o servidor apaga essa lista.
-- As preferências, os identificadores, as indicações salvas e a sessão vinculada persistem em `data`. O Windows protege as credenciais das APIs com o usuário que as salvou.
+- O aplicativo instalado guarda as preferências, os identificadores, as indicações salvas e a sessão vinculada em `%LOCALAPPDATA%\CupomAutomatico\data`. O Windows protege as credenciais das APIs com o usuário que as salvou.
+- **Para atualizar**, encerre o aplicativo e execute o novo instalador no mesmo perfil do Windows. Para remover o programa, procure **Cupom Automático** em **Configurações → Aplicativos** e escolha **Desinstalar**.
+- **Atualizações e desinstalações preservam os dados locais.** Uma reinstalação no mesmo perfil pode recuperar os acessos anteriores. Antes de deixar de usar o PC, desvincule o aparelho pelo celular e revogue os acessos das lojas que não serão mais usados.
 
 | Problema | Como resolver |
 | --- | --- |
-| A instalação falhou | Confira `node --version` no PowerShell. Com o servidor parado e a internet conectada, execute `npm.cmd ci --ignore-scripts` na pasta que contém `package.json`. Abra **Iniciar.bat** novamente. |
-| O painel parece desatualizado | Recarregue com `Ctrl+F5`. Confira se abriu o endereço exibido no terminal. |
+| A instalação falhou | Confira a versão e a arquitetura do Windows e o .NET Framework. Encerre o aplicativo pela bandeja antes de executar o instalador de novo. |
+| O painel não abriu | Inicie o aplicativo pelo menu Iniciar e use o ícone na bandeja. Se a porta 3334 estiver ocupada, identifique o outro programa antes de tentar novamente. |
+| O painel parece desatualizado | Recarregue com `Ctrl+F5`. Confira se está usando a porta 3334 para o instalador ou 3333 para o ZIP. |
 | O app recusou um link curto ou com indicação | Abra o produto na loja e copie o endereço completo da página original. Evite URLs de vídeo ou do painel de afiliados. |
 | O Magalu não encontrou a vitrine | Confira a grafia no painel oficial e tente **Verificar** mais tarde. A API pode demorar a reconhecer uma nova vitrine. |
 | O token do TikTok expirou | Renove o token de criador e atualize o acesso em **Contas**. |
+
+## Uso opcional pelo ZIP
+
+Estas etapas são exclusivas da versão em código-fonte. Quem usou o instalador já tem tudo de que precisa para iniciar o aplicativo.
+
+1. Instale o [Node.js](https://nodejs.org/) 24 com npm e extraia a pasta inteira do ZIP em um local privado onde você possa gravar arquivos.
+2. Abra **Iniciar.bat**. A primeira execução usa a internet para instalar as dependências. Mantenha a janela do terminal aberta.
+3. Acesse o [painel do ZIP](http://127.0.0.1:3333/). Use os menus desse painel para navegar. Os dados ficam na subpasta **data** da pasta extraída.
+4. Para reparar as dependências, encerre o servidor e execute `npm.cmd ci --ignore-scripts` no PowerShell na pasta que contém `package.json`. Depois abra **Iniciar.bat** novamente.

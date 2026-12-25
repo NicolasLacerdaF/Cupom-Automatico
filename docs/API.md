@@ -2,7 +2,9 @@
 
 Use esta API para integrar um programa no mesmo computador ao gerador. A conversão pelo PC funciona com o WhatsApp desconectado. Nenhuma rota HTTP envia uma mensagem diretamente.
 
-**Endereço padrão** · `http://127.0.0.1:3333`. A variável `PORTA` aceita um inteiro de 1 a 65535. O servidor escuta apenas em `127.0.0.1`. Aceita `Host` igual a `127.0.0.1` ou `localhost` com a porta em uso. Se a chamada à API incluir `Origin`, ele deve coincidir com a origem HTTP do pedido. O servidor recusa `Sec-Fetch-Site` igual a `cross-site` ou `same-site`.
+**Endereço da instalação Windows** · `http://127.0.0.1:3334`. O iniciador define a porta automaticamente. No ZIP e no repositório, use `http://127.0.0.1:3333` por padrão ou altere `PORTA` para um inteiro de 1 a 65535.
+
+O servidor escuta apenas em `127.0.0.1`. Aceita `Host` igual a `127.0.0.1` ou `localhost` com a porta em uso. Se a chamada à API incluir `Origin`, ele deve coincidir com a origem HTTP do pedido. O servidor recusa `Sec-Fetch-Site` igual a `cross-site` ou `same-site`.
 
 **Limite de confiança** · Qualquer processo local com acesso à porta pode operar o aplicativo. O cabeçalho `X-Cupom` verifica a versão do cliente e não autentica o usuário. Mantenha a API fora da internet e de túneis. O estado pode conter um QR de pareamento, identificadores de afiliado e links privados.
 
@@ -13,7 +15,7 @@ Todos os pedidos `POST` exigem `Content-Type: application/json` e um objeto JSON
 Com o aplicativo em execução, consulte o processo e exiba somente os campos necessários do painel.
 
 ```powershell
-$base = 'http://127.0.0.1:3333'
+$base = 'http://127.0.0.1:3334'
 Invoke-RestMethod -Uri "$base/api/health"
 $estado = Invoke-RestMethod -Uri "$base/api/state" -Headers @{ 'X-Cupom' = '2' }
 $estado.powered
@@ -25,7 +27,7 @@ if ($estado.powered) {
 
 | Método e rota | Retorno |
 | --- | --- |
-| `GET /api/health` | `{"app":"cupom-automatico","version":2}` identifica o processo e a versão do protocolo, mesmo com o gerador desligado. |
+| `GET /api/health` | `{"app":"cupom-automatico","version":2}` identifica o processo e a versão do protocolo, mesmo com o gerador desligado. O iniciador da versão 3 também recebe `instance`, identificador temporário do processo, sem função de autenticação. |
 | `GET /api/state` | Requer `X-Cupom: 2`. Devolve o estado do painel. |
 
 Nas tabelas abaixo, **estado** significa a mesma resposta de `GET /api/state`. Quando ligado, o aplicativo devolve `ok` e `powered` iguais a `true`, além dos campos abaixo.
@@ -121,7 +123,7 @@ Para credenciais, prefira o formulário do painel. Evite deixar valores reais no
 - `shopee` requer `SHOPEE_APP_ID` com 1 a 32 dígitos e `SHOPEE_SECRET`.
 - `tiktok` requer `TIKTOK_APP_KEY`, `TIKTOK_APP_SECRET` e `TIKTOK_ACCESS_TOKEN`. `TIKTOK_CAMPAIGN_ID` é opcional e deve ser um inteiro positivo em texto de até 20 dígitos. Omiti-lo na atualização remove a campanha do cofre.
 
-Variáveis de ambiente não vazias com esses nomes têm prioridade por campo. Remover uma chave do cofre não apaga variáveis do processo.
+O iniciador do Windows não repassa variáveis das lojas. Ao iniciar diretamente pelo Node.js, variáveis de ambiente não vazias com esses nomes têm prioridade por campo. Remover uma chave do cofre não apaga variáveis do processo.
 
 ## Controles independentes
 
@@ -132,7 +134,7 @@ Variáveis de ambiente não vazias com esses nomes têm prioridade por campo. Re
 | `/api/whatsapp/stop` | `{}` | Fecha a conexão, desativa respostas e reconexão automática e preserva o pareamento válido. Retorna o estado. |
 | `/api/power` | `{"enabled":false}` ou `{"enabled":true}` | Desliga ou liga o gerador. Ao desligar, interrompe consultas e WhatsApp, desativa respostas e reconexão. O servidor continua disponível. Retorna o estado. |
 | `/api/clear-log` | `{}` | Apaga somente o histórico em memória e retorna o estado. |
-| `/api/shutdown` | `{}` | Responde `{"ok":true}` e agenda o encerramento do processo. Preserva as preferências. Para reiniciar, execute `Iniciar.bat` ou `npm start`. |
+| `/api/shutdown` | `{}` | Responde `{"ok":true}` e agenda o encerramento do processo. Preserva as preferências. Para reiniciar, abra **Cupom Automático** pelo menu Iniciar. No ZIP ou no repositório, use `Iniciar.bat` ou `npm start`. |
 
 O botão geral e o controle de respostas usam o mesmo nome de campo, `enabled`, em rotas diferentes. Ao desligar o gerador, só `/api/power` e `/api/shutdown` continuam aceitando POST. Para encerrar sem reconexão no próximo início, pare o WhatsApp antes de encerrar.
 

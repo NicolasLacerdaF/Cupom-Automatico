@@ -34,3 +34,7 @@ jobs:
         run: |
           ./scripts/empacotar.ps1
           ./scripts/testar-instalacao.ps1
+      - name: Compilar instalador com Node.js incluído
+        run: ./scripts/instalador.ps1
+      - name: Testar instalação, execução e remoção sem Node no PATH
+        run: ./scripts/testar-instalador.ps1

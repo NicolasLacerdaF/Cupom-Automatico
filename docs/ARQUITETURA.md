@@ -1,8 +1,14 @@
 # Arquitetura do Cupom Automático
 
-O programa roda em um processo Node.js 24 ou superior. Um painel web e um bot opcional compartilham a mesma configuração, o mesmo gerador e uma lista local de indicações. A unidade de uso é **um perfil de afiliado por pasta de dados**. O programa não registra vendas nem calcula comissões.
+O servidor usa Node.js 24.24.0 incluído no instalador Windows x64. A execução pelo código-fonte exige Node.js 24 ou superior. Um painel web e um bot opcional compartilham a mesma configuração, o mesmo gerador e uma lista local de indicações. A unidade de uso é **um perfil de afiliado por pasta de dados**. O programa não registra vendas nem calcula comissões.
 
 [Guia de uso](GUIA.md) · [Contrato da API local](API.md)
+
+## Inicialização no Windows
+
+O [instalador NSIS](../installer/setup.nsi) cria atalhos por usuário para `CupomAutomatico.exe`. O [iniciador em C#](../installer/Launcher.cs) usa o .NET Framework 4.8, mantém um ícone na bandeja e executa `app\runtime\node.exe` sem janela de console. Ele passa a porta 3334 e um identificador temporário em `CUPOM_INSTANCE`. Confere esse identificador em `GET /api/health` antes de abrir o navegador ou solicitar o encerramento do servidor. Um novo clique no atalho pede à instância ativa que reabra o painel.
+
+O ZIP e a execução via npm usam a porta 3333 por padrão e os binários do ambiente de desenvolvimento. A versão do protocolo HTTP permanece em 2.
 
 ## Do pedido à indicação
 
@@ -32,7 +38,7 @@ Uma conversão devolve um produto por vez. A ausência de uma indicação válid
 
 | Caminho | Responsabilidade |
 | --- | --- |
-| [Iniciar.bat](../Iniciar.bat) e [server.js](../server.js) | Inicialização no Windows, servidor Express local, arquivos estáticos de `public/`, rotas, estado em memória e ciclo de desligamento. |
+| [Iniciar.bat](../Iniciar.bat) e [server.js](../server.js) | Inicialização pelo ZIP, servidor Express local, arquivos estáticos de `public/`, rotas, estado em memória e ciclo de desligamento. |
 | [public/app.js](../public/app.js) e [public/navegador.js](../public/navegador.js) | Interface do painel, configurações, conversão individual e fluxo assistido de lotes. |
 | [link.js](../link.js) | Extração de URLs, domínios aceitos, reconhecimento do produto e atribuição prévia, escolha da integração, validação manual e mensagem final. |
 | [magalu.js](../magalu.js), [shopee.js](../shopee.js) e [tiktok.js](../tiktok.js) | Requisições às plataformas, tratamento de erros e validação das indicações devolvidas. |
@@ -82,13 +88,13 @@ Há três controles independentes. Para consultar os valores por HTTP, use [a ro
 
 ## Dados locais
 
-Por padrão, `server.js` usa `data/` na raiz da instalação. **Exclua a pasta inteira de repositórios, pacotes de distribuição e chamados de suporte**, inclusive sessões antigas, temporários e cópias de segurança.
+O iniciador define `CUPOM_DATA_DIR` como `%LOCALAPPDATA%\CupomAutomatico\data`. No ZIP ou no repositório, `server.js` usa `data/` na raiz do projeto por padrão. A tabela abaixo usa `data/` para ambos os casos. **Exclua a pasta inteira de repositórios, pacotes de distribuição e chamados de suporte**, inclusive sessões antigas, temporários e cópias de segurança.
 
 | Local | Conteúdo e ciclo de vida |
 | --- | --- |
 | `data/config.json` | Configuração em texto simples. Na migração, `config-v1.json` guarda a versão anterior. A migração reaproveita a tag compatível e os limites válidos com automação pausada. |
 | `data/links.json` | Indicações manuais em texto simples. A leitura revalida os pares de produto e URL. |
-| `data/credentials.dpapi` | Credenciais de API protegidas pelo DPAPI do usuário Windows. As variáveis de ambiente têm prioridade por campo. O cofre não engloba os demais arquivos. |
+| `data/credentials.dpapi` | Credenciais de API protegidas pelo DPAPI do usuário Windows. Ao executar diretamente pelo Node.js, as variáveis de ambiente têm prioridade por campo. O cofre não engloba os demais arquivos. |
 | `data/auth-sqlite/session.db` e arquivos auxiliares | Pareamento e chaves de uma nova sessão do WhatsApp. Instalações antigas podem continuar usando `data/auth/`. Uma sessão revogada pode ser arquivada com sufixo `-revogado-…`. |
 | Memória do processo | QR durante o pareamento, credenciais em uso, até 40 eventos, deduplicação e limites por conversa. O histórico do painel omite o texto original e o identificador da conversa, mas pode conter produtos e URLs. |
 

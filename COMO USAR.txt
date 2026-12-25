@@ -1,11 +1,30 @@
-CUPOM AUTOMÁTICO 2.1  |  Links de afiliado
+CUPOM AUTOMÁTICO 3.0.0  |  Links de afiliado
 ============================================
+
+Instalação no Windows
+---------------------
+O instalador funciona no Windows 10 ou 11 x64 com .NET Framework 4.8 ou
+superior. O Node.js e as dependências já estão incluídos. A instalação vale
+para o usuário atual do Windows e dispensa permissões de administrador.
+
+1. Execute Cupom-Automatico-3.0.0-win-x64.exe e conclua a instalação.
+2. Abra Cupom Automático pelo menu Iniciar ou pelo atalho da Área de Trabalho.
+3. O painel abre no navegador em http://127.0.0.1:3334/. Para voltar ao
+   painel, use o ícone do aplicativo na bandeja do Windows, perto do relógio.
+
+Se você usava a versão 2.x, desligue o bot, desconecte o WhatsApp e encerre
+o servidor antigo antes de abrir a nova versão. O instalador não importa os
+dados anteriores. Cadastre as contas novamente, confira os links no PC e
+vincule o WhatsApp apenas se desejar. Nunca ligue dois bots na mesma conta.
+
+Se você recebeu o código em ZIP, siga a seção "Uso opcional pelo ZIP" abaixo.
+Nesse caso, troque a porta 3334 por 3333 nos endereços locais deste guia.
 
 Gerar links no computador
 -------------------------
-1. Abra Iniciar.bat e deixe a janela aberta. Se o servidor já estiver ativo,
-   entre em http://127.0.0.1:3333/ ou abra o iniciador novamente.
-2. Em Contas, confira o ID da Amazon e o nome da vitrine Magalu.
+1. Abra o painel. O gerador funciona sem vincular o WhatsApp.
+2. Em Contas, configure apenas as lojas que você usa. Para Amazon e Magalu,
+   preencha os identificadores e clique em Salvar identificadores.
 3. Em Gerador, cole a URL completa do produto. O aplicativo identifica a
    loja. Para digitar somente o ASIN ou SKU, escolha Amazon ou Magalu.
 4. Clique em Gerar link de afiliado. Copie o link ou a mensagem com aviso de
@@ -17,7 +36,7 @@ do programa de afiliados. Consulte a comissão no painel da respectiva loja.
 
 Shopee e Mercado Livre sem API
 ------------------------------
-Abra http://127.0.0.1:3333/#sem-api no mesmo navegador e perfil onde fez login.
+Abra http://127.0.0.1:3334/#sem-api no mesmo navegador e perfil onde fez login.
 1. Cole até cinco URLs completas da mesma loja, uma por linha, ou use uma
    lista de pendências da sessão. Clique em Preparar links.
 2. O app separa as indicações salvas. Clique em Copiar e abrir para levar
@@ -43,8 +62,11 @@ Ligar bot abre a conexão se necessário. Após ler o QR, clique em Ligar bot
 e confirme para começar a responder. Desligar bot pausa apenas as respostas.
 Desligar app interrompe o gerador, cancela as consultas e desconecta o
 WhatsApp. O painel local continua disponível. Ligar aplicativo restaura o
-gerador com o bot desligado. Para parar inclusive o serviço local, use
-Encerrar servidor no rodapé. Reabra com Iniciar.bat.
+gerador com o bot desligado.
+
+Fechar a aba mantém o aplicativo em execução e o bot pode continuar
+respondendo. Para sair, use Encerrar servidor no rodapé ou o menu do ícone
+na bandeja. Para voltar, abra Cupom Automático pelo menu Iniciar.
 
 Como cada plataforma funciona
 ------------------------------
@@ -115,8 +137,17 @@ restrição ou bloqueio. Não faça disparos. O QR e a sessão dão acesso à co
 A sessão só se restabelece automaticamente após um vínculo válido quando a
 opção de conexão continua ativa. Os limites de envio valem por execução.
 
-Dados e privacidade
--------------------
+Atualizar, desinstalar e proteger os dados
+------------------------------------------
+Encerre o aplicativo antes de atualizar ou desinstalar. Para atualizar,
+execute o novo instalador no mesmo perfil do Windows. Para desinstalar,
+procure Cupom Automático em Configurações > Aplicativos > Desinstalar.
+
+Atualizações e desinstalações preservam os dados do aplicativo instalado em
+%LOCALAPPDATA%\CupomAutomatico\data. Uma reinstalação no mesmo perfil pode
+recuperar os acessos anteriores. Antes de deixar de usar o PC, desvincule o
+aparelho pelo celular e revogue acessos das lojas que não serão mais usados.
+
 O servidor atende apenas neste computador. Não exponha sua porta na rede.
 Não compartilhe data, logs ou o QR. Links salvos são locais e persistentes.
 O histórico atual fica na memória até 40 entradas e some ao encerrar.
@@ -126,13 +157,23 @@ data\config-v1.json preserva a configuração anterior após migração.
 data\links.json contém as indicações cadastradas manualmente.
 data\credentials.dpapi protege credenciais das APIs com o usuário do Windows.
 data\auth-sqlite guarda uma sessão nova e data\auth mantém sessões antigas.
-Instalação ou reparo exige Node.js 24 ou superior e as versões do package-lock.
-O repositório de desenvolvimento inclui os testes executados com npm test.
-O ZIP de uso contém somente o aplicativo e os guias.
+
+Uso opcional pelo ZIP
+---------------------
+Estas etapas só se aplicam à versão em código-fonte.
+1. Instale o Node.js 24 com npm por https://nodejs.org/ e extraia a pasta
+   inteira do ZIP em um local privado onde você possa gravar arquivos.
+2. Abra Iniciar.bat e mantenha a janela do terminal aberta. A primeira
+   execução usa a internet para instalar as dependências.
+3. Abra http://127.0.0.1:3333/ e use os menus do painel. Os dados ficam em
+   data dentro da pasta extraída. Para reiniciar, use Iniciar.bat.
+4. Se precisar reparar as dependências, encerre o servidor e execute
+   npm.cmd ci --ignore-scripts no PowerShell na pasta de package.json.
+   Abra Iniciar.bat novamente.
 
 API local
 ---------
-POST http://127.0.0.1:3333/api/convert
+POST http://127.0.0.1:3334/api/convert
 Content-Type: application/json
 
 {"url":"https://www.amazon.com.br/dp/0747591059"}

@@ -1,13 +1,15 @@
 {
   "name": "cupom-automatico",
-  "version": "2.1.0",
+  "version": "3.0.0",
   "license": "UNLICENSED",
   "description": "Gerador local de links de afiliado com WhatsApp opcional",
   "type": "module",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "test": "node --test"
+    "test": "node --test",
+    "build:windows": "pwsh -NoProfile -File scripts/instalador.ps1",
+    "test:windows": "pwsh -NoProfile -File scripts/testar-instalador.ps1"
   },
   "dependencies": {
     "baileys": "^7.3.0",

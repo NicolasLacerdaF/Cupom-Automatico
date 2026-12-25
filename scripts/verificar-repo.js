@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 const cwd = resolve(import.meta.dirname, '..');
 const git = (...args) => execFileSync('git', args, { cwd, encoding: 'utf8' });
 const files = new Map();
-const allowed = /^(?:\.gitattributes|\.gitignore|\.github\/workflows\/[\w-]+\.yml|[\w-]+\.(?:js|md)|COMO USAR\.txt|Iniciar\.bat|package(?:-lock)?\.json|docs\/[\w-]+\.md|test\/[\w-]+\.test\.js|scripts\/[\w-]+\.(?:ps1|js)|public\/[\w-]+\.(?:js|html|svg|css))$/;
+const allowed = /^(?:\.gitattributes|\.gitignore|\.github\/workflows\/[\w-]+\.yml|[\w-]+\.(?:js|md)|COMO USAR\.txt|Iniciar\.bat|package(?:-lock)?\.json|docs\/[\w-]+\.md|test\/[\w-]+\.test\.js|installer\/(?:Launcher\.cs|icone\.ps1|setup\.nsi)|scripts\/[\w-]+\.(?:ps1|js)|public\/[\w-]+\.(?:js|html|svg|css))$/;
 const sensitive = /-----BEGIN [A-Z ]*PRIVATE KEY-----|\b(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[\w]{40,}|npm_[\w]{30,})|https:\/\/[^/\s]+:[^/\s]+@github\.com|[A-Za-z]:\\Users\\/i;
 
 for (const entry of git('ls-files', '-s', '-z').split('\0').filter(Boolean)) {

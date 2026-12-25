@@ -1,61 +1,55 @@
 # Distribuição e comercialização
 
-## O que entregar na avaliação
+## Entrega da versão 3.0.0
 
-A versão 2.1.0 roda no Windows, com Node.js 24, npm e internet para instalar dependências e consultar lojas. Cada avaliador precisa de uma pasta privada e das próprias contas. O PC deve ficar ligado e o processo precisa continuar aberto para o bot responder. O pacote contém JavaScript legível. Ainda não há instalador assinado, licença de cliente, cobrança, atualização automática ou ambiente hospedado.
+Para uma avaliação em Windows 10 ou 11 x64 com .NET Framework 4.8, forneça **Cupom-Automatico-3.0.0-win-x64.exe** e **Cupom-Automatico-3.0.0-win-x64.exe.sha256**. Os dois anexos ficam na [versão de avaliação](https://github.com/NicolasLacerdaF/Cupom-Automatico/releases/tag/v3.0.0). Encaminhe somente pelos canais autorizados. O instalador contém o programa, o Node.js x64 e as dependências de produção. Ele funciona sem baixar pacotes e não registra o Node no sistema. As integrações online ainda dependem de internet.
 
-O repositório e suas versões são privados. Para um piloto autorizado, forneça ao avaliador apenas o ZIP de uso e a soma SHA-256 por um canal de acesso controlado. Não conceda acesso ao repositório inteiro só para instalar o aplicativo. Quem receber o ZIP poderá ler o código incluído.
-
-### Conferir o download
-
-Baixe os dois anexos da mesma versão. No PowerShell, na pasta de download, compare a soma com a referência publicada pelo responsável pela versão.
+A prévia não possui assinatura digital. O Windows pode exibir um aviso de fornecedor desconhecido. Compare a soma com a publicada pelo responsável em uma fonte confiável. O SHA-256 verifica os bytes do download. Para distribuição comercial, avalie a assinatura do instalador, do desinstalador e do iniciador.
 
 ```powershell
-$zip = 'Cupom-Automatico-2.1.0.zip'
-$esperado = ((Get-Content -LiteralPath "$zip.sha256" -Raw) -split '\s+')[0]
-if ((Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash -ne $esperado) {
+$arquivo = 'Cupom-Automatico-3.0.0-win-x64.exe'
+$esperado = ((Get-Content -LiteralPath "$arquivo.sha256" -Raw) -split '\s+')[0]
+if ((Get-FileHash -LiteralPath $arquivo -Algorithm SHA256).Hash -ne $esperado) {
     throw 'Arquivo divergente. Interrompa a instalação e solicite outra cópia.'
 }
 ```
 
-Um hash confere os bytes. Obtenha o valor esperado de uma origem confiável. Extraia em uma pasta nova e siga o [guia do afiliado](GUIA.md). Evite descompactar sobre uma instalação configurada.
+O [guia do afiliado](GUIA.md) explica a primeira execução. A instalação é por usuário. O painel abre em `http://127.0.0.1:3334/`. Para sair, use a bandeja ou **Encerrar servidor**. Fechar a aba mantém o serviço ativo.
 
 ## Montar uma versão
 
-Trabalhe em um clone limpo do commit aprovado. Guarde a instalação de uso em outra pasta. Antes de uma nova versão, atualize a versão do `package.json` e do `package-lock.json`, o [histórico](../CHANGELOG.md), os nomes dos anexos e os links do [README](../README.md). Use uma nova tag quando o conteúdo mudar.
+O computador de compilação usa Windows x64, .NET Framework 4.8 com o compilador C#, PowerShell 7.2 ou superior, Node.js 24, npm, Git e internet. O cliente precisa apenas dos requisitos indicados acima. Compile em um clone limpo e revise o [inventário de segurança](../SECURITY.md).
 
 ```powershell
 git status --short
 node scripts/verificar-repo.js
-npm.cmd ci --ignore-scripts --no-fund --no-audit
+npm.cmd ci --ignore-scripts --no-audit --no-fund
 npm.cmd test
 npm.cmd audit --omit=dev
-.\scripts\empacotar.ps1 -Listar
-.\scripts\empacotar.ps1
-.\scripts\testar-instalacao.ps1
+npm.cmd run build:windows
+npm.cmd run test:windows
 ```
 
-Pare e investigue qualquer falha antes de publicar. O [fluxo do GitHub Actions](../.github/workflows/validar.yml) usa Windows e Node 24, valida os arquivos do índice, instala as dependências, roda a suíte e testa o pacote. A revisão de avisos do npm e a publicação da versão são etapas separadas. O fluxo não precisa de credenciais das lojas.
-
-- [verificar-repo.js](../scripts/verificar-repo.js) verifica arquivos versionados, alguns padrões de segredo, versões, origens das dependências e links locais da documentação. Ao criar um arquivo novo, adicione-o ao índice antes de testar.
-- [empacotar.ps1](../scripts/empacotar.ps1) usa uma lista explícita. Inclua ali qualquer novo recurso necessário em tempo de execução. A saída em `dist/` contém o ZIP e seu `.sha256`. Uma montagem diferente não sobrescreve o pacote existente. Versões distintas do PowerShell podem comprimir de formas diferentes.
-- [testar-pacote.ps1](../scripts/testar-pacote.ps1) compara cada entrada com a origem e detecta dados extras, arquivos ausentes e adulteração. Pode ser executado separadamente.
-- [testar-instalacao.ps1](../scripts/testar-instalacao.ps1) inclui essa verificação, extrai o ZIP em pasta temporária, instala as dependências e testa o painel em porta local livre. Usa contas em branco, uma tag fictícia, uma fila Shopee e os controles do gerador. Não aciona o WhatsApp.
+- [instalador.ps1](../scripts/instalador.ps1) usa a lista do [empacotador](../scripts/empacotar.ps1), exclui o arquivo BAT e instala dependências em uma pasta nova. A instalação de uso, seus dados e o diretório de dependências local ficam fora da montagem.
+- Os arquivos de compilação em `dist/toolchain` usam a distribuição [Node.js 24.24.0](https://nodejs.org/dist/v24.24.0/SHASUMS256.txt) e o [NSIS portátil 3.13](https://community.chocolatey.org/packages/nsis.portable/3.13.0). Os ZIPs e o executável do Node têm SHA-256 fixado no script. Ao atualizar, confira os hashes nas fontes, revise as licenças e rode os testes.
+- [avisos.js](../scripts/avisos.js) reúne os avisos das dependências em `app\LICENCAS.txt`. A licença do runtime fica em `app\runtime\LICENSE.txt`. O JavaScript continua legível na pasta de instalação.
+- [Launcher.cs](../installer/Launcher.cs) inicia o runtime por caminho absoluto e abre o navegador após conferir a instância local. [setup.nsi](../installer/setup.nsi) cria atalhos, registra a instalação no perfil do Windows e gera um desinstalador com lista explícita de arquivos.
+- [testar-instalador.ps1](../scripts/testar-instalador.ps1) usa `/S /TESTE` em pasta temporária com registro e atalhos separados. Remova o aplicativo da bandeja antes do teste para liberar a porta 3334. O script confere o processo e a conversão fictícia sem Node no PATH, a reinstalação e a persistência dos dados após remoção. Ele não abre o navegador nem conecta o WhatsApp.
+- O ZIP opcional para desenvolvimento usa `.\scripts\empacotar.ps1` e `.\scripts\testar-instalacao.ps1`. Ele requer Node instalado e usa a porta 3333 por padrão.
 
 ### Revisão de entrega
 
-1. Confirme que a árvore do commit está limpa e que a validação do GitHub terminou com sucesso. Confira os avisos das dependências e os arquivos da lista de inclusão.
-2. Crie uma versão preliminar privada para a tag `vX.Y.Z` apontando ao commit revisado. Anexe exclusivamente o ZIP de `dist/` e o respectivo checksum. Nunca compacte a pasta de uso no Explorador.
-3. Confira a soma do anexo recebido com `Get-FileHash`. Registre tag, commit, hash, versões de Windows e Node, limitações e canal de suporte. Mantenha a versão anterior disponível para reversão.
-4. Para aprovar uma loja no piloto, use uma conta autorizada, confira o destino e o identificador no portal e registre o resultado sem dados pessoais. Uma URL montada ou uma resposta HTTP bem-sucedida não prova atribuição de comissão.
+1. Atualize as versões do manifesto e do lockfile, a interface, os guias e o [histórico](../CHANGELOG.md). Use uma nova tag para uma nova distribuição. O compilador preserva os anexos que já existirem em `dist`.
+2. Confira a [validação do Windows](../.github/workflows/validar.yml) e teste em uma máquina limpa antes de ampliar a distribuição. Verifique visualmente o assistente, os atalhos, o navegador e as ações na bandeja.
+3. Anexe à versão de avaliação somente o executável revisado de `dist` e o respectivo `.sha256`. Nunca distribua as pastas de trabalho, caches ou um ZIP personalizado. Confira o hash do anexo recebido e documente as limitações.
+4. Para validar uma loja no piloto, confira o destino e a atribuição com uma conta autorizada. Uma resposta HTTP de sucesso não comprova comissão.
 
 ## Atualizar e reverter
 
-1. Desligue o bot, desconecte o WhatsApp e encerre o servidor. Garanta que nenhuma outra instância está gravando na mesma pasta.
-2. Mantenha uma cópia privada protegida da instalação anterior e de `data/`. Essa cópia contém material de acesso e nunca acompanha o ZIP distribuído.
-3. Valide a nova versão em pasta vazia. Encerre o servidor de teste. Na mesma máquina e com o mesmo usuário, copie a pasta `data/` preservada para a nova instalação, sem substituir o backup. Em outra conta ou máquina, prefira recadastrar os acessos e parear novamente.
-4. Confira identificadores, vínculos e preferências. Teste uma indicação no PC e só então decida se deve reativar a conexão e as respostas.
-5. Se houver falha, encerre a versão nova e retome a instalação anterior com os dados originais. Não use o banco já migrado com a versão anterior. Registre alterações realizadas depois do backup para recuperar manualmente o que for necessário.
+1. Desligue o bot e desconecte o WhatsApp. Encerre o programa antes de instalar outra versão. Preserve um backup privado dos dados e mantenha o instalador da versão anterior.
+2. A versão 2.x guarda `data` ao lado de seu código. O instalador 3.0 começa com um perfil separado. Recadastre os identificadores e os acessos, revise as indicações manuais e vincule o aparelho apenas se desejar. Não execute dois bots na mesma conta.
+3. Para reinstalar a versão 3, execute o instalador novamente. O programa fica em `%LOCALAPPDATA%\Programs\CupomAutomatico`. O perfil em `%LOCALAPPDATA%\CupomAutomatico\data` persiste entre instalações e também após remover o programa pela lista de aplicativos do Windows.
+4. Se precisar reverter, encerre o aplicativo, preserve os dados atuais e recupere a versão anterior com a cópia de dados correspondente. Não reutilize arquivos migrados em uma versão antiga. Para revogar o WhatsApp, remova o aparelho pelo celular.
 
 ## Caminho até uma oferta paga
 
@@ -75,7 +69,7 @@ A primeira opção a avaliar é uma instalação por afiliado, com suporte defin
 
 O [manifesto](../package.json) marca o pacote como privado e `UNLICENSED`. Não há autorização aberta de redistribuição do código próprio. Isso não substitui um contrato comercial nem altera as licenças de terceiros. Consulte a [orientação do GitHub sobre licenças](https://docs.github.com/pt/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository) e a [documentação do npm](https://docs.npmjs.com/cli/v11/configuring-npm/package-json/).
 
-Para listar as dependências travadas e a licença declarada por versão, execute o comando abaixo. Antes da distribuição comercial, revise os arquivos de licença e avisos nos próprios pacotes, inclusive de componentes que um futuro instalador incorporar.
+Para listar as dependências travadas e a licença declarada por versão, execute o comando abaixo. Antes da distribuição comercial, revise os arquivos de licença e avisos nos próprios pacotes, inclusive dos componentes incorporados pelo instalador.
 
 ```powershell
 node -e "const p=require('./package-lock.json').packages; for(const [path,d] of Object.entries(p)) if(path) console.log(path,d.version,d.license || 'revisar')"

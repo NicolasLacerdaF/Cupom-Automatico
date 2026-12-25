@@ -80,7 +80,8 @@ export function createApp({dir=path.join(root,'data'), request=fetch, connect=cr
   });
   app.use(express.json({limit:'32kb'}));
   app.use(express.static(path.join(root,'public'),{etag:false,lastModified:false}));
-  app.get('/api/health',(_req,res)=>res.json({app:'cupom-automatico',version:2}));
+  const instance = /^[a-f0-9]{32}$/.test(environment.CUPOM_INSTANCE || '') ? environment.CUPOM_INSTANCE : undefined;
+  app.get('/api/health',(_req,res)=>res.json({app:'cupom-automatico',version:2,instance}));
   function status() {
     if (!powered) return inactive();
     const env = keys();
@@ -223,7 +224,9 @@ function launch() {
   if (!Number.isInteger(port) || port<1 || port>65535) throw new Error('Porta inválida.');
   const address = 'http://127.0.0.1:'+port;
   let stopping=false;
-  const {app,wa,init}=createApp({onExit:shutdown});
+  const dir = process.env.CUPOM_DATA_DIR;
+  if (dir && !path.isAbsolute(dir)) throw new Error('Diretório de dados inválido.');
+  const {app,wa,init}=createApp({onExit:shutdown,dir:dir || undefined});
   const server=app.listen(port,'127.0.0.1',async()=>{
     console.log('Cupom Automático • '+address+'\nO gerador funciona sem o WhatsApp.');
     await init();
@@ -236,7 +239,7 @@ function launch() {
     child.unref();
   }
   server.on('error',async err=>{
-    if (err.code==='EADDRINUSE') {
+    if (err.code==='EADDRINUSE' && !process.env.CUPOM_INSTANCE) {
       try {
         const check = await fetch(address+'/api/health',{redirect:'error',signal:AbortSignal.timeout(1500)});
         const existing = await check.json();
