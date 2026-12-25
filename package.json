@@ -1,7 +1,8 @@
 {
   "name": "cupom-automatico",
-  "version": "3.0.0",
-  "license": "UNLICENSED",
+  "version": "3.0.1",
+  "author": "Nicolas Lacerda (https://github.com/NicolasLacerdaF)",
+  "license": "SEE LICENSE IN LICENSE.txt",
   "description": "Gerador local de links de afiliado com WhatsApp opcional",
   "type": "module",
   "main": "server.js",

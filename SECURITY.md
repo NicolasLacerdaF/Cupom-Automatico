@@ -23,7 +23,8 @@ O app consulta serviços das lojas em algumas conversões e se comunica com o Wh
 
 ## Entrega e suporte
 
-- Forneça o instalador `.exe` e o respectivo SHA-256 conforme o [guia de distribuição](docs/DISTRIBUICAO.md). A prévia 3.0.0 não possui assinatura digital. Compare o hash com uma referência confiável e interrompa a instalação se houver divergência. A pasta de trabalho pode conter dados reais, mesmo quando `git status` aparece limpo.
+- Guarde o instalador e o respectivo SHA-256 conforme o [guia de distribuição](docs/DISTRIBUICAO.md). O uso é reservado ao titular conforme a [licença](LICENSE.txt). A versão 3.0.1 não possui assinatura digital. Compare o hash com uma referência confiável e interrompa a instalação se houver divergência. A pasta de trabalho pode conter dados reais, mesmo quando `git status` aparece limpo.
+- A licença não autentica o usuário. Preserve as credenciais de acesso ao Windows e limite o acesso ao computador. Mantenha propostas, contratos com dados de terceiros e documentos de identificação fora do Git e dos anexos públicos.
 - Antes do envio ao Git, confira `git diff --cached` e rode `node scripts/verificar-repo.js`. O script verifica nomes, tipos, alguns padrões de segredo e referências. Complete a revisão manualmente.
 - Para reproduzir um problema, use produtos fictícios e descreva versão, etapa, resultado esperado e erro sem credenciais. Relate vulnerabilidades diretamente ao responsável pelo repositório em canal privado. Não anexe a instalação do cliente.
 - Em caso de vazamento, pause o bot, desconecte o dispositivo pelo celular e revogue ou renove os acessos afetados nos respectivos provedores. Verifique cópias e histórico de distribuição, restrinja acessos e avalie o impacto e as comunicações necessárias. Apagar só o arquivo atual deixa cópias anteriores intactas.

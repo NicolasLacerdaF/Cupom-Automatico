@@ -25,6 +25,8 @@ $program=Join-Path $qa 'Programs\CupomAutomatico'
 $launcher=Join-Path $program 'CupomAutomatico.exe'
 $uninstaller=Join-Path $program 'Desinstalar.exe'
 $runtime=Join-Path $program 'app\runtime\node.exe'
+$licenseFile=Join-Path $program 'app\LICENSE.txt'
+$licenseHash=(Get-FileHash -LiteralPath (Join-Path $root 'LICENSE.txt') -Algorithm SHA256).Hash
 $profileDir=Join-Path $qa 'Perfil de avaliação'
 $config=Join-Path $profileDir 'CupomAutomatico\data\config.json'
 $shortcuts=@('Desktop\Cupom Automático.lnk','Start\Cupom Automático.lnk')
@@ -60,6 +62,10 @@ try {
     if ((Get-FileHash -LiteralPath $runtime).Hash -ne '48d1892809ac34d21aed7b21b3fbf6d6a4273b34a6637215e02f2d8fcefcb38e') { throw 'Node divergente.' }
     Write-Output "OK - atalhos, registro e Node $(& $runtime --version) incluido. PATH sem Node e npm."
     foreach ($round in 1,2) {
+        if (!(Test-Path -LiteralPath $licenseFile -PathType Leaf) -or !(Get-Item -LiteralPath $licenseFile).Length -or
+            (Get-FileHash -LiteralPath $licenseFile -Algorithm SHA256).Hash -ne $licenseHash) {
+            throw 'LICENSE.txt ausente, vazio ou diferente da origem.'
+        }
         $client=Start-Process -FilePath $launcher -ArgumentList '--sem-navegador' -WindowStyle Hidden -PassThru
         $limit=[DateTime]::UtcNow.AddSeconds(35)
         do {

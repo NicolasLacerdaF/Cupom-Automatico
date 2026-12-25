@@ -1,4 +1,6 @@
-# Guia de uso do Cupom Automático 3.0.0
+# Guia de uso do Cupom Automático 3.0.1
+
+**Uso exclusivo de Nicolas Lacerda.** Este guia se destina ao titular e a quem ele vier a autorizar por contrato individual escrito. A [licença proprietária](../LICENSE.txt) acompanha o aplicativo. Para consultá-la offline, abra **Licença de uso** no rodapé do painel ou o arquivo `app\LICENSE.txt` na pasta de instalação.
 
 Use o PC para transformar o endereço de um produto em uma indicação de afiliado. O WhatsApp é opcional. A loja confirma as comissões de compras elegíveis no painel de afiliados. Gerar um link não garante comissão nem desconto.
 
@@ -6,7 +8,7 @@ Use o PC para transformar o endereço de um produto em uma indicação de afilia
 
 O instalador para **Windows 10 ou 11 de 64 bits (x64)** inclui o Node.js e as dependências do aplicativo. O Windows precisa ter o .NET Framework 4.8 ou superior. A instalação vale para o usuário atual e dispensa permissões de administrador.
 
-1. Execute **Cupom-Automatico-3.0.0-win-x64.exe** e conclua a instalação.
+1. Execute **Cupom-Automatico-3.0.1-win-x64.exe**. Leia a licença e prossiga apenas se a declaração de autorização se aplicar a você. A caixa de seleção não concede uma licença.
 2. Abra **Cupom Automático** pelo menu Iniciar ou pelo atalho da Área de Trabalho.
 3. O painel abre no navegador em [http://127.0.0.1:3334/](http://127.0.0.1:3334/). Para reabri-lo, use o ícone do aplicativo na bandeja do Windows, perto do relógio. Se ele estiver oculto, clique na seta para ver os outros ícones.
 
@@ -80,12 +82,16 @@ O bot ignora mensagens próprias e antigas. Por padrão, espera dois segundos, r
 
 ## Privacidade e manutenção
 
-Mantenha a porta do painel restrita ao computador. Nunca compartilhe o QR, a pasta `data` ou os logs. Para entregar uma cópia a outra pessoa, use uma instalação limpa.
+Mantenha a porta do painel restrita ao computador. Nunca compartilhe o QR, a pasta `data`, os logs ou uma cópia da sua instalação.
 
 - **Histórico** mantém até 40 registros na memória, sem nomes ou números de contatos. **Limpar atividade** ou encerrar o servidor apaga essa lista.
 - O aplicativo instalado guarda as preferências, os identificadores, as indicações salvas e a sessão vinculada em `%LOCALAPPDATA%\CupomAutomatico\data`. O Windows protege as credenciais das APIs com o usuário que as salvou.
 - **Para atualizar**, encerre o aplicativo e execute o novo instalador no mesmo perfil do Windows. Para remover o programa, procure **Cupom Automático** em **Configurações → Aplicativos** e escolha **Desinstalar**.
 - **Atualizações e desinstalações preservam os dados locais.** Uma reinstalação no mesmo perfil pode recuperar os acessos anteriores. Antes de deixar de usar o PC, desvincule o aparelho pelo celular e revogue os acessos das lojas que não serão mais usados.
+
+Para excluir o perfil após a desinstalação, encerre o processo, desvincule o aparelho e revogue as credenciais que não usará mais. Confira se há vínculos manuais a preservar antes de remover a pasta de dados correspondente à instalação. Essa remoção apaga as preferências, os vínculos e as sessões locais. Revise também as cópias de segurança.
+
+## Solução de problemas
 
 | Problema | Como resolver |
 | --- | --- |

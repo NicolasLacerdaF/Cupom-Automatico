@@ -7,7 +7,7 @@ $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 
 $arquivos = @(
-    'COMO USAR.txt', 'Iniciar.bat', 'docs/GUIA.md',
+    'COMO USAR.txt', 'LICENSE.txt', 'Iniciar.bat', 'docs/GUIA.md',
     'package.json', 'package-lock.json',
     'server.js', 'settings.js', 'bot.js', 'whatsapp.js', 'vault.js',
     'link.js', 'lotes.js', 'magalu.js', 'shopee.js', 'tiktok.js',

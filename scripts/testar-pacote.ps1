@@ -23,6 +23,10 @@ function Assert-ConteudoZip([string] $Caminho) {
     }
     $pacote = [IO.Compression.ZipFile]::OpenRead($Caminho)
     try {
+        # Exigir a licenca mesmo se a lista de empacotamento mudar.
+        # O laco abaixo compara os bytes de cada entrada com a origem por SHA-256.
+        $licenca = $pacote.GetEntry('Cupom-Automatico/LICENSE.txt')
+        if (!$licenca -or !$licenca.Length) { throw 'LICENSE.txt ausente ou vazio no ZIP.' }
         foreach ($entrada in $pacote.Entries) {
             if (!$faltantes.Remove($entrada.FullName)) {
                 throw "Entrada inesperada ou repetida $($entrada.FullName)"

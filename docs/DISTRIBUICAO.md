@@ -1,13 +1,15 @@
 # Distribuição e comercialização
 
-## Entrega da versão 3.0.0
+## Uso exclusivo do titular na versão 3.0.1
 
-Para uma avaliação em Windows 10 ou 11 x64 com .NET Framework 4.8, forneça **Cupom-Automatico-3.0.0-win-x64.exe** e **Cupom-Automatico-3.0.0-win-x64.exe.sha256**. Os dois anexos ficam na [versão de avaliação](https://github.com/NicolasLacerdaF/Cupom-Automatico/releases/tag/v3.0.0). Encaminhe somente pelos canais autorizados. O instalador contém o programa, o Node.js x64 e as dependências de produção. Ele funciona sem baixar pacotes e não registra o Node no sistema. As integrações online ainda dependem de internet.
+O código permanece público para consulta. A [licença proprietária](../LICENSE.txt) reserva o uso a Nicolas Lacerda. Não ofereça instaladores ou acesso à API para testes de terceiros sem contrato individual escrito. O fluxo automático valida os pacotes sem publicar anexos. As próximas etapas de distribuição comercial dependem da [definição de contratos](DIREITOS.md).
+
+O instalador local **Cupom-Automatico-3.0.1-win-x64.exe** inclui Node.js x64 e dependências de produção. Requer Windows 10 ou 11 x64 e .NET Framework 4.8. Ele funciona sem baixar pacotes e não registra o Node no sistema. As integrações online ainda dependem de internet.
 
 A prévia não possui assinatura digital. O Windows pode exibir um aviso de fornecedor desconhecido. Compare a soma com a publicada pelo responsável em uma fonte confiável. O SHA-256 verifica os bytes do download. Para distribuição comercial, avalie a assinatura do instalador, do desinstalador e do iniciador.
 
 ```powershell
-$arquivo = 'Cupom-Automatico-3.0.0-win-x64.exe'
+$arquivo = 'Cupom-Automatico-3.0.1-win-x64.exe'
 $esperado = ((Get-Content -LiteralPath "$arquivo.sha256" -Raw) -split '\s+')[0]
 if ((Get-FileHash -LiteralPath $arquivo -Algorithm SHA256).Hash -ne $esperado) {
     throw 'Arquivo divergente. Interrompa a instalação e solicite outra cópia.'
@@ -41,7 +43,7 @@ npm.cmd run test:windows
 
 1. Atualize as versões do manifesto e do lockfile, a interface, os guias e o [histórico](../CHANGELOG.md). Use uma nova tag para uma nova distribuição. O compilador preserva os anexos que já existirem em `dist`.
 2. Confira a [validação do Windows](../.github/workflows/validar.yml) e teste em uma máquina limpa antes de ampliar a distribuição. Verifique visualmente o assistente, os atalhos, o navegador e as ações na bandeja.
-3. Anexe à versão de avaliação somente o executável revisado de `dist` e o respectivo `.sha256`. Nunca distribua as pastas de trabalho, caches ou um ZIP personalizado. Confira o hash do anexo recebido e documente as limitações.
+3. Confira se o resumo SHA-256 de `app\LICENSE.txt` corresponde ao de `LICENSE.txt` na raiz da revisão. Guarde o executável e o arquivo `.sha256` sob controle do titular. Uma futura entrega individual deve usar um canal privado. Nunca distribua pastas de trabalho, caches ou um ZIP personalizado.
 4. Para validar uma loja no piloto, confira o destino e a atribuição com uma conta autorizada. Uma resposta HTTP de sucesso não comprova comissão.
 
 ## Atualizar e reverter
@@ -67,7 +69,7 @@ A primeira opção a avaliar é uma instalação por afiliado, com suporte defin
 
 ### Propriedade e dependências
 
-O [manifesto](../package.json) marca o pacote como privado e `UNLICENSED`. Não há autorização aberta de redistribuição do código próprio. Isso não substitui um contrato comercial nem altera as licenças de terceiros. Consulte a [orientação do GitHub sobre licenças](https://docs.github.com/pt/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository) e a [documentação do npm](https://docs.npmjs.com/cli/v11/configuring-npm/package-json/).
+O [manifesto](../package.json) aponta para `SEE LICENSE IN LICENSE.txt`. O campo `private` impede a publicação pelo npm. A visibilidade do repositório é controlada separadamente no GitHub. Consulte a [orientação do GitHub sobre licenças](https://docs.github.com/pt/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository) e a [documentação do npm](https://docs.npmjs.com/cli/v11/configuring-npm/package-json/).
 
 Para listar as dependências travadas e a licença declarada por versão, execute o comando abaixo. Antes da distribuição comercial, revise os arquivos de licença e avisos nos próprios pacotes, inclusive dos componentes incorporados pelo instalador.
 

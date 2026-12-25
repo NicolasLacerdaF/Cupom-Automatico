@@ -77,6 +77,11 @@ foreach ($rel in $lista) {
     [void][IO.Directory]::CreateDirectory((Split-Path $alvo -Parent))
     [IO.File]::Copy($origem,$alvo,$false)
 }
+# O arquivo instalado permanece identico ao original. A pagina NSIS usa UTF-16LE com BOM.
+$licenca = [IO.File]::ReadAllText((Join-Path $app 'LICENSE.txt'), [Text.UTF8Encoding]::new($false,$true))
+if ([string]::IsNullOrWhiteSpace($licenca)) { throw 'LICENSE.txt vazio.' }
+$textoPagina = $licenca.ReplaceLineEndings("`r`n")
+[IO.File]::WriteAllText((Join-Path $build 'licenca-utf16.txt'),$textoPagina,[Text.UnicodeEncoding]::new($false,$true,$true))
 Push-Location -LiteralPath $app
 try {
     npm.cmd ci --omit=dev --ignore-scripts --no-fund --no-audit --prefer-offline --no-bin-links
@@ -103,6 +108,7 @@ $info = Join-Path $build 'Version.cs'
 using System.Reflection;
 [assembly: AssemblyTitle("Cupom Automático")]
 [assembly: AssemblyProduct("Cupom Automático")]
+[assembly: AssemblyCopyright("© 2026 Nicolas Lacerda")]
 [assembly: AssemblyVersion("$versao.0")]
 [assembly: AssemblyFileVersion("$versao.0")]
 "@ | Set-Content -LiteralPath $info -Encoding utf8BOM

@@ -10,6 +10,12 @@ O [instalador NSIS](../installer/setup.nsi) cria atalhos por usuário para `Cupo
 
 O ZIP e a execução via npm usam a porta 3333 por padrão e os binários do ambiente de desenvolvimento. A versão do protocolo HTTP permanece em 2.
 
+### Como a licença acompanha cada cópia
+
+O arquivo [LICENSE.txt](../LICENSE.txt) é a fonte do texto exibido no painel e entregue nos pacotes. O servidor expõe apenas esse arquivo adicional por `/licenca.txt`. O empacotador o inclui no ZIP e o instalador o copia para `app\LICENSE.txt`. O assistente interativo usa uma cópia em UTF-16 para exibir a mesma redação com acentos. Os testes comparam as cópias instaladas e a resposta local com a origem.
+
+O aviso de uso exclusivo e a caixa de confirmação não implementam ativação, autenticação ou concessão de licença. O fluxo silencioso de testes não exibe o assistente. O [escopo dos direitos](DIREITOS.md) e o [modelo de segurança](../SECURITY.md) são independentes.
+
 ## Do pedido à indicação
 
 ```mermaid

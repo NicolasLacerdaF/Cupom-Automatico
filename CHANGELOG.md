@@ -1,5 +1,12 @@
 # Histórico de versões
 
+## 3.0.1 · Documentação e licença proprietária
+
+- Declaração de titularidade de Nicolas Lacerda e uso exclusivo até que haja contrato individual escrito, respeitadas as exceções e permissões aplicáveis.
+- Licença acessível pelo painel, pelo instalador interativo, na instalação Windows e no ZIP. Os avisos de terceiros continuam separados.
+- Guias de operação, licenciamento, arquitetura e distribuição atualizados. Testes conferem a integridade das cópias da licença.
+- Esta edição não modifica os arquivos de versões já publicadas e não inclui bloqueio por chave de ativação.
+
 ## 3.0.0 · Instalador para Windows x64
 
 - Instalação por usuário com Node.js 24.24.0 e dependências incluídas para Windows 10 ou 11 com .NET Framework 4.8 ou superior.

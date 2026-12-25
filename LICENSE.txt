@@ -1,0 +1,39 @@
+CUPOM AUTOMÁTICO
+Licença proprietária de uso exclusivo
+© 2026 Nicolas Lacerda (@NicolasLacerdaF). Todos os direitos reservados.
+Edição 1.0 de 25 de dezembro de 2026 | Aplicativo 3.0.1
+
+1. Titularidade
+
+Nicolas Lacerda declara ser o titular dos direitos patrimoniais sobre as partes originais do Cupom Automático, incluindo o código próprio, a interface, a documentação e os materiais gráficos originais do projeto. O acesso ao repositório, ao instalador ou a uma cópia do programa não transfere esses direitos.
+
+2. Uso reservado
+
+O uso do Cupom Automático é reservado a Nicolas Lacerda. Este documento não concede licença de uso a terceiros, nem mesmo para uso pessoal, gratuito, educacional, experimental ou sem fins lucrativos, ressalvadas as hipóteses da seção 5.
+
+Qualquer autorização adicional depende de contrato individual escrito, celebrado previamente com o titular. O contrato deve identificar a pessoa autorizada, a versão, a finalidade, o prazo e os limites de uso. Só os direitos expressamente concedidos no contrato poderão ser exercidos pelo contratado.
+
+3. Atividades que dependem de autorização
+
+Sem o contrato previsto na seção 2, e respeitada a seção 5, terceiros não podem instalar, executar, testar ou operar o aplicativo, usar sua API local, conectá-lo a contas ou utilizá-lo para gerar links de afiliado, inclusive para obter comissões próprias ou de outras pessoas.
+
+Também dependem de autorização a reprodução, adaptação, distribuição ou publicação dos componentes próprios, a criação de versões derivadas, a remoção de avisos de titularidade, a revenda, a locação, o sublicenciamento, a exploração sob outra marca e a oferta do programa como serviço, hospedado ou integrado a outro produto.
+
+4. Repositório público
+
+O código está disponível no GitHub. Permanecem válidas as permissões concedidas pelos Termos de Serviço do GitHub para o conteúdo público, inclusive a visualização e a criação de forks dentro do serviço, nos limites previstos nesses termos. A publicação não oferece uma licença de código aberto ou uma autorização geral para operar o aplicativo fora da plataforma.
+
+5. Direitos preservados
+
+Nada neste documento exclui atos permitidos pela legislação aplicável, inclusive os previstos no art. 6º da Lei nº 9.609/1998, nem restringe direitos validamente concedidos por contrato, pelos termos da plataforma ou pelas licenças de terceiros. Este texto não pretende alterar retroativamente direitos já concedidos.
+
+O Node.js, o NSIS, as bibliotecas e demais componentes de terceiros permanecem sujeitos às respectivas licenças. As marcas, os serviços e o conteúdo das plataformas de afiliados e de mensagens pertencem aos seus respectivos titulares. O uso de um link de produto recebido não equivale ao uso do software.
+
+6. Alcance e contato
+
+Esta edição acompanha a versão 3.0.1 e as versões que a adotarem expressamente. Baixar arquivos, marcar uma caixa no instalador ou consultar a documentação não substitui o contrato individual. O uso dos serviços externos também está sujeito às regras de cada plataforma.
+
+Para tratar de uma autorização, procure Nicolas Lacerda pelo perfil oficial indicado abaixo e combine um canal privado. Não publique documentos pessoais, credenciais ou dados de clientes em issues ou comentários.
+
+https://github.com/NicolasLacerdaF
+https://github.com/NicolasLacerdaF/Cupom-Automatico

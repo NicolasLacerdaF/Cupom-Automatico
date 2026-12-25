@@ -1,61 +1,82 @@
 # Cupom Automático
 
-**Gerador de links de afiliado para Windows** · Versão 3.0.0 · Versão de avaliação
+**Gerador local de links de afiliado para Windows** · 3.0.1 · Português do Brasil
 
-Cole a URL de um produto no PC, confira a loja e copie a indicação vinculada à sua conta. O mesmo gerador pode responder a pedidos no WhatsApp quando a integração está autorizada e ativa. A ferramenta não administra estoque, vendas ou entregas. A plataforma de afiliados decide quais compras geram comissão.
+> **© 2026 Nicolas Lacerda · Todos os direitos reservados.** O uso do aplicativo é exclusivo de [Nicolas Lacerda](https://github.com/NicolasLacerdaF). Terceiros precisam de contrato individual escrito. O repositório é público para consulta, com as permissões previstas nos termos do GitHub. Consulte a [licença proprietária](LICENSE.txt) antes de qualquer uso.
 
-[Baixar versão para avaliação](https://github.com/NicolasLacerdaF/Cupom-Automatico/releases/tag/v3.0.0) · [Guia de uso](docs/GUIA.md) · [API local](docs/API.md) · [Arquitetura](docs/ARQUITETURA.md) · [Distribuição](docs/DISTRIBUICAO.md)
+[Guia de uso](docs/GUIA.md) · [Arquitetura](docs/ARQUITETURA.md) · [API](docs/API.md) · [Segurança](SECURITY.md) · [Licenciamento](docs/DIREITOS.md) · [Histórico](CHANGELOG.md)
 
-## Comece pelo PC
+## O que o aplicativo faz
 
-Use Windows 10 ou 11 x64 com .NET Framework 4.8 ou superior. O instalador inclui o Node.js 24.24.0 e todas as dependências do aplicativo. Você pode instalar sem internet e sem privilégios de administrador. As consultas às lojas e o WhatsApp exigem conexão.
+O Cupom Automático transforma um link de produto em uma indicação vinculada à conta de afiliado configurada. O titular pode colar o endereço no PC ou receber um pedido pelo WhatsApp. O aplicativo identifica a loja, mantém a referência do produto e prepara uma mensagem com aviso de comissão.
 
-1. Baixe **Cupom-Automatico-3.0.0-win-x64.exe** na página da versão. Esta prévia ainda não tem assinatura digital. Confira a [soma SHA-256](docs/DISTRIBUICAO.md) e execute o instalador.
-2. Abra **Cupom Automático** pelo menu Iniciar ou pela Área de Trabalho. O [painel local](http://127.0.0.1:3334/) abre no navegador. Para voltar ao painel ou encerrar o aplicativo, use o ícone perto do relógio.
-3. Em **Contas**, configure apenas as lojas que usa. Para um teste sem contas, abra **Sem API**, cole `https://shopee.com.br/product/123/456` e clique em **Preparar links**. Esse exemplo fictício serve para conferir a identificação da loja.
-4. Em **Gerador**, cole o link completo de um produto real, gere a indicação e confira a conta e o destino. **Copiar mensagem** inclui o aviso de comissão. O envio pelo PC é manual.
+O nome do projeto vem da primeira versão. A ferramenta não cria cupons de desconto, vende produtos, processa pagamentos ou calcula comissões. A plataforma confirma as compras elegíveis e a remuneração.
 
-**A primeira instalação começa vazia.** Cada afiliado usa suas próprias contas. O aplicativo funciona com o WhatsApp desconectado. Se usava a versão 2.x, encerre o bot antigo e recadastre suas contas. O instalador preserva a pasta anterior. A versão 3 salva os dados em `%LOCALAPPDATA%\CupomAutomatico\data` e os mantém após a desinstalação.
+### Exemplo no computador
 
-## O que cada loja permite fazer no aplicativo
+Com o identificador fictício `exemplo-20` configurado na Amazon Brasil, o gerador produz a seguinte transformação.
 
-| Loja | Como obter a indicação | Limite a considerar |
+| Etapa | Exemplo fictício |
+| --- | --- |
+| Entrada | `https://www.amazon.com.br/dp/B012345678` |
+| Produto reconhecido | ASIN `B012345678` |
+| Indicação | `https://www.amazon.com.br/dp/B012345678?tag=exemplo-20` |
+
+A cópia no PC não dispara mensagens. Quando não há autorização de API ou vínculo salvo, o aplicativo orienta o operador a concluir a etapa pendente.
+
+## Como funciona em cada plataforma
+
+| Plataforma | Origem da indicação | Verificação necessária |
 | --- | --- | --- |
-| Amazon Brasil | O app combina o ASIN e o ID de rastreamento terminado em `-20`. | A checagem local não confirma a titularidade da tag ou a elegibilidade da compra. |
-| Magalu | A integração consulta a vitrine e solicita o OneLink para o SKU. | A plataforma precisa reconhecer o promotor, a vitrine e o produto. |
-| Shopee | Use a Open API aprovada ou prepare até cinco itens para emissão no portal. | O login no navegador, por si só, não dá acesso à API. O bot pode reutilizar indicações confirmadas. |
-| Mercado Livre | Prepare até cinco itens no PC, gere no portal e importe os links na mesma ordem. | Divulgação manual pelo PC, inclusive para indicações salvas. |
-| TikTok Shop | Use credenciais e permissão de criador ou salve uma indicação gerada pelo criador. | O acesso à central de vendedores não habilita a integração de criador. |
+| **Amazon Brasil** | Combinação local do ASIN com o ID de rastreamento terminado em `-20`. | Conferir a titularidade da tag. A validação local só confere o formato. |
+| **Magalu** | Consulta da vitrine e criação de OneLink para o SKU, ou vínculo manual salvo. | Conferir vitrine, promotor e produto. |
+| **Shopee** | Open API aprovada ou indicação emitida pelo operador no portal e importada no PC. | O login no navegador não concede acesso à API. Validar cada par de produto e link curto. |
+| **Mercado Livre** | Gerador oficial e importação assistida no computador. | Divulgação manual pelo PC, inclusive para indicações já salvas. |
+| **TikTok Shop** | API autorizada de criador ou indicação salva manualmente. | Confirmar as permissões do programa de criadores. Uma conta de vendedor é insuficiente. |
 
-O lote aceita **uma loja por vez**. Confirme cada par de produto e link curto. Ao trocar de conta, revise as indicações salvas antes de retomar o uso. O vínculo manual tem prioridade sobre a API.
+**Lotes sem API** · Shopee e Mercado Livre aceitam de um a cinco produtos da mesma loja por lote. O operador gera os links no portal, confere a ordem e confirma a importação. O app não lê cookies do navegador. Um vínculo salvo tem prioridade sobre a API. Ao trocar de conta, confira o histórico antes de voltar a gerar indicações.
 
-### WhatsApp opcional
+## Operação pelo titular
 
-O bot começa desligado. Para experimentar, siga o [roteiro de vinculação](docs/GUIA.md#whatsapp-opcional), prefira o comando `/link` e responda apenas a quem pediu. A integração via [Baileys](https://baileys.wiki/faq) é não oficial e traz risco de restrição da conta.
+| Modalidade | Como iniciar | Painel | Dados locais |
+| --- | --- | --- | --- |
+| Instalação Windows x64 | Menu Iniciar → Cupom Automático | `127.0.0.1:3334` | `%LOCALAPPDATA%\CupomAutomatico\data` |
+| Código-fonte ou ZIP | `Iniciar.bat` ou `npm.cmd start` | `127.0.0.1:3333` por padrão | `data` na pasta do projeto |
 
-- **Desligar bot** pausa as respostas e mantém o PC funcionando.
-- **Desligar app** suspende o gerador e desconecta o WhatsApp. O painel permite religar com o bot pausado.
-- **Encerrar servidor** fecha o processo. Para revogar uma sessão vinculada, use o celular.
+O instalador inclui Node.js 24.24.0 e dependências de produção. Requer Windows 10 ou 11 x64 com .NET Framework 4.8 ou superior. Uma instalação nova começa com as contas vazias, sem bot ativo. Para quem tem autorização, o [guia de uso](docs/GUIA.md) explica configuração, teste sem contas, vínculos e solução de problemas.
 
-## Para desenvolver
+O servidor aceita conexões locais. Outros programas no PC podem operar a API. Não exponha a porta na internet. A integração opcional com WhatsApp usa [Baileys](https://baileys.wiki/faq), é não oficial e traz risco de restrição da conta. Ative respostas somente para pedidos de indicação.
 
-O ZIP de desenvolvimento e o repositório exigem [Node.js](https://nodejs.org/) 24 ou superior e npm. Use uma cópia separada da instalação de uso. No PowerShell, na raiz do repositório clonado, execute os comandos abaixo.
+- **Desligar bot** pausa as respostas e mantém o gerador disponível.
+- **Desligar app** suspende a geração e desconecta o WhatsApp. O painel permanece disponível.
+- **Encerrar servidor** termina o processo. Fechar a aba mantém o aplicativo ativo.
+
+## Mapa do projeto
+
+| Parte | Arquivos principais | Referência |
+| --- | --- | --- |
+| Interface e controles | `public/`, `server.js` | [Guias e solução de problemas](docs/GUIA.md) |
+| Conversão e lotes | `link.js`, `lotes.js`, `magalu.js`, `shopee.js`, `tiktok.js` | [Fluxo e módulos](docs/ARQUITETURA.md) |
+| API HTTP local | `server.js` | [Contratos, exemplos e códigos de erro](docs/API.md) |
+| Mensagens e conexão | `bot.js`, `whatsapp.js` | [Comportamento do WhatsApp](docs/GUIA.md#whatsapp-opcional) |
+| Dados e credenciais | `settings.js`, `vault.js` | [Segurança e privacidade](SECURITY.md) |
+| Windows e distribuição | `installer/`, `scripts/` | [Compilação, instalação e reversão](docs/DISTRIBUICAO.md) |
+| Verificação | `test/`, `.github/workflows/validar.yml` | [Validação no Windows](.github/workflows/validar.yml) |
+
+### Manutenção autorizada
+
+Em uma cópia separada da instalação de uso, com Node.js 24 e npm, execute no PowerShell a partir da raiz do projeto.
 
 ```powershell
 npm.cmd ci --ignore-scripts
+node scripts/verificar-repo.js
 npm.cmd test
-npm.cmd start
 ```
 
-Abra `http://127.0.0.1:3333/`. Se outra instância já usa essa porta, defina `$env:PORTA = '3335'` antes de iniciar. O servidor atende apenas o computador local e não possui autenticação de usuários. Mantenha a porta fora da rede.
+A suíte utiliza dados fictícios e integrações simuladas. Os testes cobrem regras de conversão, limites de envio, persistência e rotas locais. O fluxo de validação também compila o instalador e verifica o uso do Node incluído. Nenhum teste confirma o pagamento de comissão.
 
-| Assunto | Onde consultar |
-| --- | --- |
-| Configuração, exemplos, bot e erros comuns | [Guia do afiliado](docs/GUIA.md) |
-| Fluxo de conversão, módulos, persistência e integração de novas lojas | [Arquitetura](docs/ARQUITETURA.md) |
-| Rotas HTTP, exemplos PowerShell e códigos de erro | [API local](docs/API.md) |
-| Credenciais, QR, dados pessoais e incidentes | [Segurança](SECURITY.md) |
-| Validação, instalador, ZIP, atualização, reversão e plano comercial | [Distribuição e comercialização](docs/DISTRIBUICAO.md) |
-| Mudanças da versão | [Histórico](CHANGELOG.md) |
+## Direitos e contato
 
-A publicação no npm está desativada e o projeto não adota uma licença de código aberto. Antes de oferecer uma versão paga, revise as autorizações dos programas, os direitos de uso das dependências e os termos para clientes. A versão atual atende um perfil local de afiliado por pasta de dados.
+A [licença](LICENSE.txt) reserva os direitos sobre os componentes originais do projeto. Os componentes externos permanecem sujeitos às respectivas licenças. Não há licença pública para uso pessoal ou comercial do aplicativo. Para tratar de um contrato individual, procure [@NicolasLacerdaF](https://github.com/NicolasLacerdaF) e combine um canal privado. Não envie senhas, tokens ou documentos pessoais em issues.
+
+Leia [Direitos, escopo e contratos](docs/DIREITOS.md) para entender o que o acesso público permite e como os avisos acompanham o aplicativo.

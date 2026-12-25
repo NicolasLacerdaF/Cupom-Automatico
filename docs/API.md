@@ -1,6 +1,8 @@
 # API local do Cupom Automático
 
-Use esta API para integrar um programa no mesmo computador ao gerador. A conversão pelo PC funciona com o WhatsApp desconectado. Nenhuma rota HTTP envia uma mensagem diretamente.
+A API integra um programa no mesmo computador ao gerador. O uso é reservado a Nicolas Lacerda, salvo contrato individual escrito. A conversão pelo PC funciona com o WhatsApp desconectado. Nenhuma rota HTTP envia uma mensagem diretamente.
+
+O painel disponibiliza a [licença integral](../LICENSE.txt) por `GET /licenca.txt` em texto simples UTF-8. Essa página de consulta fica fora das rotas `/api` e não consulta credenciais nem o perfil do operador.
 
 **Endereço da instalação Windows** · `http://127.0.0.1:3334`. O iniciador define a porta automaticamente. No ZIP e no repositório, use `http://127.0.0.1:3333` por padrão ou altere `PORTA` para um inteiro de 1 a 65535.
 

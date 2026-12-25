@@ -68,6 +68,18 @@ function fixture(t, provider) {
   return { start, read, write, dir };
 }
 
+test('O painel abre a licença integral sem expor outros arquivos do projeto', async t => {
+  const { get } = await fixture(t).start();
+  assert.match(await (await get('/')).text(), /href="\/licenca\.txt"/);
+  const res = await get('/licenca.txt');
+  assert.equal(res.status, 200);
+  assert.match(res.headers.get('content-type'), /^text\/plain; charset=utf-8/i);
+  assert.equal(await res.text(), readFileSync(new URL('../LICENSE.txt', import.meta.url), 'utf8'));
+  for (const path of ['/package.json', '/LICENSE.txt', '/data/config.json']) {
+    assert.equal((await get(path)).status, 404);
+  }
+});
+
 test('HTTP local serve painel, recursos e versão, sem publicar dados do usuário', async t => {
   const { get, post } = await fixture(t).start();
   const page = await get('/');

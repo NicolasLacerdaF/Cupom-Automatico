@@ -1,5 +1,9 @@
-CUPOM AUTOMÁTICO 3.0.0  |  Links de afiliado
+CUPOM AUTOMÁTICO 3.0.1  |  Links de afiliado
 ============================================
+
+© 2026 Nicolas Lacerda. Uso reservado ao titular. Terceiros precisam de
+contrato individual escrito antes de instalar ou usar. Consulte LICENSE.txt
+na pasta deste guia ou clique em Licença de uso no rodapé do painel.
 
 Instalação no Windows
 ---------------------
@@ -7,7 +11,7 @@ O instalador funciona no Windows 10 ou 11 x64 com .NET Framework 4.8 ou
 superior. O Node.js e as dependências já estão incluídos. A instalação vale
 para o usuário atual do Windows e dispensa permissões de administrador.
 
-1. Execute Cupom-Automatico-3.0.0-win-x64.exe e conclua a instalação.
+1. Execute Cupom-Automatico-3.0.1-win-x64.exe e leia a licença.
 2. Abra Cupom Automático pelo menu Iniciar ou pelo atalho da Área de Trabalho.
 3. O painel abre no navegador em http://127.0.0.1:3334/. Para voltar ao
    painel, use o ícone do aplicativo na bandeja do Windows, perto do relógio.

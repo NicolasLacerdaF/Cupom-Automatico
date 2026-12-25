@@ -80,6 +80,9 @@ export function createApp({dir=path.join(root,'data'), request=fetch, connect=cr
   });
   app.use(express.json({limit:'32kb'}));
   app.use(express.static(path.join(root,'public'),{etag:false,lastModified:false}));
+  app.get('/licenca.txt', (_req, res) => {
+    res.type('text/plain').sendFile(path.join(root, 'LICENSE.txt'), { lastModified: false });
+  });
   const instance = /^[a-f0-9]{32}$/.test(environment.CUPOM_INSTANCE || '') ? environment.CUPOM_INSTANCE : undefined;
   app.get('/api/health',(_req,res)=>res.json({app:'cupom-automatico',version:2,instance}));
   function status() {

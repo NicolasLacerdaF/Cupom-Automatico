@@ -21,13 +21,21 @@ VIAddVersionKey "ProductName" "${PROD}"
 VIAddVersionKey "FileDescription" "Instalador do ${PROD}"
 VIAddVersionKey "FileVersion" "${VER}"
 VIAddVersionKey "ProductVersion" "${VER}"
-VIAddVersionKey "LegalCopyright" "Cupom Automático"
+VIAddVersionKey "LegalCopyright" "© 2026 Nicolas Lacerda"
 !define MUI_ICON "cupom.ico"
 !define MUI_UNICON "cupom.ico"
 !define MUI_ABORTWARNING
 !define MUI_WELCOMEPAGE_TITLE "Instalar o Cupom Automático"
 !define MUI_WELCOMEPAGE_TEXT "Gere links de afiliado no computador e conecte o WhatsApp se desejar.$\r$\n$\r$\nEsta versão já inclui o Node.js e as dependências. A instalação vale apenas para o seu usuário do Windows.$\r$\n$\r$\nFeche a versão instalada antes de atualizar. Os dados da versão 2 ficam na pasta antiga."
 !insertmacro MUI_PAGE_WELCOME
+!define MUI_PAGE_HEADER_TEXT "Licença de uso do Cupom Automático"
+!define MUI_PAGE_HEADER_SUBTEXT "Leia a licença proprietária antes de continuar."
+!define MUI_LICENSEPAGE_TEXT_TOP "A publicação do código não concede autorização de uso."
+!define MUI_LICENSEPAGE_TEXT_BOTTOM "Confirme sua autorização para instalar. Se não tiver autorização, clique em Cancelar."
+!define MUI_LICENSEPAGE_CHECKBOX
+!define MUI_LICENSEPAGE_CHECKBOX_TEXT "Sou o titular ou tenho contrato individual que autoriza esta instalação."
+!define MUI_LICENSEPAGE_BUTTON "Instalar"
+!insertmacro MUI_PAGE_LICENSE "licenca-utf16.txt"
 !insertmacro MUI_PAGE_INSTFILES
 !define MUI_FINISHPAGE_RUN "$INSTDIR\${APP}"
 !define MUI_FINISHPAGE_RUN_TEXT "Abrir o Cupom Automático"
